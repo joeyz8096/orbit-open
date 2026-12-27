@@ -7,14 +7,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<title>ORBIT Open · 一块屏幕，无限种可能</title>
-<meta name="description" content="体验一块可编程的磁吸背屏。旋转 3D 模型，从 19 个模板创建自己的小应用，模拟按键、姿态和 ESP32 传感器。">
+<title>ORBIT Open · 手机背面，多一块屏</title>
+<meta name="description" content="挂画时当水平仪，工作时当专注钟。在线试用 19 个应用模板，改按键、设提醒，看看磁吸背屏怎么装。">
 <link rel="canonical" href="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="ORBIT Open">
-<meta property="og:title" content="ORBIT Open · 一块屏幕，无限种可能">
-<meta property="og:description" content="体验一块可编程的磁吸背屏。旋转 3D 模型，从 19 个模板创建自己的小应用，模拟按键、姿态和 ESP32 传感器。">
+<meta property="og:title" content="ORBIT Open · 手机背面，多一块屏">
+<meta property="og:description" content="挂画时当水平仪，工作时当专注钟。在线试用 19 个应用模板，改按键、设提醒，看看磁吸背屏怎么装。">
 <meta property="og:url" content="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,8 +22,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ORBIT Open 暖白磁吸背屏与水平仪应用">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ORBIT Open · 一块屏幕，无限种可能">
-<meta name="twitter:description" content="体验一块可编程的磁吸背屏。旋转 3D 模型，从 19 个模板创建自己的小应用，模拟按键、姿态和 ESP32 传感器。">
+<meta name="twitter:title" content="ORBIT Open · 手机背面，多一块屏">
+<meta name="twitter:description" content="挂画时当水平仪，工作时当专注钟。在线试用 19 个应用模板，改按键、设提醒，看看磁吸背屏怎么装。">
 <meta name="twitter:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <link rel="preload" as="image" href="assets/hero.webp">
 <link rel="stylesheet" href="site.css">
@@ -32,40 +32,46 @@
 <body>
 <header class="global"><div class="wrap">
   <a class="brand" href="#home"><i data-icon="orbit"></i>ORBIT <b>Open</b></a>
-  <nav id="nav"><a href="#home">概览</a><a href="#design">外观</a><a href="#gallery">应用</a><a href="companion/" class="companion-nav">桌面伙伴</a><a href="#dev">开发者</a></nav>
+  <nav id="nav"><a href="#home">概览</a><a href="#gallery">应用</a><a href="#design">外观</a><a href="companion/" class="companion-nav">桌面伙伴</a><a href="#dev">开发者</a></nav>
   <div class="head-right"><button type="button" class="share-page" aria-label="分享网页" data-share title="分享网页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2M12 15V2m-4 4 4-4 4 4"/></svg></button><button class="pill dark" data-studio="level">打开工作台 <i data-icon="out"></i></button><button class="hamburger square" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><i data-icon="menu"></i></button></div>
 </div></header>
 <main id="home">
-<section class="intro" aria-label="ORBIT Open 开发者预览">
+<section class="intro" aria-label="ORBIT Open 磁吸背屏">
   <div class="wrap hero">
     <div class="hero-copy">
-      <div class="overline"><span></span>开放式 AI 开发板 · 开发者预览</div>
-      <h1>一块屏幕。<br><em>无限种可能。</em></h1>
-      <p>把灵感说给 Codex 听，<br>在手机背面运行你自己的应用。</p>
-      <div class="hero-actions"><button class="pill dark" data-studio="level"><i data-icon="star"></i>开始创造</button><a href="#design" class="text-link"><i data-icon="cube"></i>探索 3D</a></div>
+      <div class="overline"><span></span>磁吸背屏 · 概念预览</div>
+      <h1>手机背面，<br><em>多一块屏。</em></h1>
+      <p>挂画时当水平仪，工作时当专注钟。<br>按键和提醒，都能照你的习惯改。</p>
+      <div class="hero-actions"><button class="pill dark" data-studio="level">试试水平仪 <i data-icon="down"></i></button><a href="#design" class="text-link">看 3D 外观 <i data-icon="right"></i></a></div>
     </div>
     <div class="hero-visual" id="hero-visual">
       <button id="hero-enlarge" aria-label="放大查看产品"><img id="hero-img" width="1700" height="1780" fetchpriority="high" alt="暖白色 ORBIT 背屏磁吸在 iPhone Air 上，屏幕中是 Codex 创建的水平仪应用" src="assets/hero.webp"></button>
     </div>
-    <div class="hero-caption"><span class="measure" aria-live="polite" id="hero-tag">暖白色 · 背贴形态</span><div class="dots" id="angles"></div><div class="arrows"><button aria-label="上一个视角" class="round" id="prev-pic"><i data-icon="left"></i></button><button aria-label="下一个视角" class="round" id="next-pic"><i data-icon="right"></i></button></div></div>
-    <a href="#studio" class="scroll"><i data-icon="down"></i> 继续探索</a>
+    <div class="hero-caption"><span class="measure" aria-live="polite" id="hero-tag">背面 · 磁吸安装</span><div class="dots" id="angles"></div><div class="arrows"><button aria-label="上一个视角" class="round" id="prev-pic"><i data-icon="left"></i></button><button aria-label="下一个视角" class="round" id="next-pic"><i data-icon="right"></i></button></div></div>
+    <a href="#gallery" class="scroll"><i data-icon="down"></i> 看看还能做什么</a>
   </div>
 </section>
+<section id="gallery" class="wrap block">
+  <div class="section-head"><div><div class="eyebrow">19 个应用模板</div><h2>挑一个，试试看。</h2></div><span class="hint">网页用模拟数据演示，无需连接设备。</span></div>
+  <div id="categories" class="choices"></div>
+  <div id="templates"></div>
+  <button class="pill hollow" aria-controls="templates" id="all-apps">查看全部应用 <i data-icon="down"></i></button>
+</section>
 <section class="wrap block" id="studio">
-  <div class="section-head"><div><div class="eyebrow">创作工作台</div><h2>从一句话开始。</h2></div><button type="button" id="open-pocket" class="text-link">体验完整桌面 <i data-icon="out"></i></button></div>
+  <div class="section-head"><div><div class="eyebrow">应用工作台</div><h2>按你的习惯改。</h2></div><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
   <div class="desk-pane">
     <div class="draft">
       <div class="tabs" id="modes" aria-label="工作台视图">
         <button data-mode="create" class="active">创建</button><button data-mode="edit">设计</button><button data-mode="source">源码</button><button data-mode="shelf">我的应用</button>
       </div>
       <div class="panel" id="create">
-        <label for="idea">想让它做什么？</label>
+        <label for="idea">想做个什么工具？</label>
         <form id="make" class="composer">
-          <textarea id="idea" maxlength="500" rows="3" placeholder="例如，做个 15 分钟的专注钟">做个水平仪，放平时轻轻振动一下。</textarea>
-          <div class="composer-controls"><select id="provider" aria-label="生成方式"><option value="local">本地模板</option><option value="ai" hidden>AI 创建</option></select><button class="round dark" aria-label="生成预览" id="generate"><i data-icon="arrow"></i></button></div>
+          <textarea id="idea" maxlength="500" rows="3" placeholder="例如，做个 15 分钟的专注钟">做个水平仪，放平了就轻轻震一下。</textarea>
+          <div class="composer-controls"><select id="provider" aria-label="生成方式"><option value="local">本地模板</option><option value="ai" hidden>AI 创建</option></select><button class="pill dark" aria-label="生成预览" id="generate">预览 <i data-icon="arrow"></i></button></div>
         </form>
         <div class="ideas" id="ideas"><button>专注 15 分钟</button><button>旋钮调光</button><button>随身录音笔</button><button>任务小窗</button></div>
-        <p id="source-note" class="hint">网页在浏览器中匹配 19 个模板。AI 生成需要在安卓版登录 Codex。</p>
+        <p id="source-note" class="hint">网页会根据你的描述挑选模板。想用 AI 写新规则，可以在安卓版登录 Codex。</p>
       </div>
       <div class="panel" id="edit" hidden>
         <div class="pair"><label>应用名称<input id="appname" maxlength="28"></label><label>版本号<input type="number" min="1" id="revision"></label></div>
@@ -81,7 +87,7 @@
       </div>
       <div class="panel" id="shelf" hidden><div id="shelf-list"></div><button class="inline" id="import-app"><i data-icon="upload"></i>导入 .orbit 应用</button></div>
       <div class="line-note" role="status" id="note"></div>
-      <div class="draft-cta"><button class="pill dark" id="install"><i data-icon="plus"></i>安装到预览库</button><button class="pill hollow" id="download"><i data-icon="download"></i>导出应用</button></div>
+      <div class="draft-cta"><button class="pill dark" id="install"><i data-icon="plus"></i>安装到我的应用</button><button class="pill hollow" id="download"><i data-icon="download"></i>导出应用</button></div>
     </div>
     <div class="simulator">
       <div class="device-shell"><button id="side-key" aria-label="触发橙色侧键"></button><div class="display" id="sim"></div></div>
@@ -93,7 +99,7 @@
 </section>
 <section id="design" class="block light">
   <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">外观与结构</div><h2>翻过来，多一台电脑。</h2></div><button id="model-download" class="text-link">结构模型与纸样 <i data-icon="download"></i></button></div>
+    <div class="section-head"><div><div class="eyebrow">3D 外观</div><h2>吸在手机上，也能单独用。</h2></div><button id="model-download" class="text-link">下载模型和纸样 <i data-icon="download"></i></button></div>
     <div class="viewer" id="viewer">
       <div class="v-left"><div id="view-tags" class="tabs"><button data-view="mount" class="active">背贴</button><button data-view="single">单机</button><button data-view="parts">拆解</button></div>
         <div id="view-copy"><b>iPhone Air 磁吸背屏</b><p>底边齐平，暖白细纹外壳。柔性短接头额外伸出约 7.7 mm。</p></div>
@@ -103,43 +109,27 @@
       <div class="tools"><button class="round" aria-label="放大" data-cam="in"><i data-icon="plus"></i></button><button class="round" aria-label="缩小" data-cam="out"><i data-icon="minus"></i></button><button class="round" aria-label="复位" data-cam="reset"><i data-icon="reset"></i></button><button class="round" aria-label="全屏" data-cam="full"><i data-icon="full"></i></button></div>
     </div>
     <div class="specs">
-      <div><b>70 × 117 mm</b><span>目标壳体尺寸</span></div>
-      <div><b>约 4.77 英寸</b><span>独立触控屏设计</span></div>
-      <div><b>USB-C</b><span>短线外接供电</span></div>
+      <div><b>70 × 117 mm</b><span>外壳尺寸</span></div>
+      <div><b>约 4.77 英寸</b><span>触控屏</span></div>
+      <div><b>USB-C</b><span>短线供电</span></div>
       <div><b>ARM64</b><span>小米 6 主板方案</span></div>
     </div>
-    <p class="hint">图为结构概念渲染。小屏驱动、主板装配、磁吸稳定性与无电池供电均待实机验证。</p>
+    <p class="hint">以上为设计尺寸。触屏、主板装配、磁吸和供电还需用实机验证。</p>
   </div>
 </section>
-<section id="gallery" class="wrap block">
-  <div class="section-head"><div><div class="eyebrow">应用画廊</div><h2>今天，你要它做什么？</h2></div><span class="hint">选择模板，运行或修改它。</span></div>
-  <div id="categories" class="choices"></div>
-  <div id="templates"></div>
-  <button class="pill hollow" id="all-apps">查看全部应用 <i data-icon="down"></i></button>
-</section>
-<a class="hub-pair wrap" href="companion/" aria-label="体验 Agent Hub 无线桌面伙伴">
-  <div class="hub-details">
-    <div class="eyebrow">Agent Hub · 无线桌面伙伴</div>
-    <h2>你忙你的，<br>我盯着进度。</h2>
-    <p class="hub-note">点点眼睛，看任务进度。翻到背面，试着换上磁吸电源和旋钮。</p>
-    <span class="text-link hub-jump">体验桌面伙伴 <i data-icon="out"></i></span>
-  </div>
-  <div class="hub-figure"><img src="companion/media/Orbit.webp" alt="带橙色按键的桌面伙伴正微笑着显示任务进度" width="2000" height="1600" loading="lazy"></div>
-</a>
-
 <section class="wrap work-pair">
   <div class="detail-photo"><img src="assets/detail.webp" loading="lazy" alt="橙色侧键和 Codex 独立桌面细节"></div>
   <section class="feature">
-    <div class="eyebrow">两个工作区</div><h2>随手接着做。</h2>
-    <details open><summary>小米 6 独立运行</summary><p>本机处理项目、文件与传感器。打开 Codex 会话，查看代码改动，再决定是否写入。模型推理需要联网和账号。</p></details>
-    <details><summary>从背屏接手 Mac</summary><p>电脑端主动开启配对，手机通过局域网或 Tailscale 连接。先看任务摘要，需要时再经授权查看桌面、使用触控和键盘。</p></details>
-    <details><summary>把灵感留在手边</summary><p>录音时随手打点，在本机离线转成中文。先校对文字，再请 Codex 总结。也可以把选中的录音发送给配对的 Mac。</p></details>
+    <div class="eyebrow">Android 测试版</div><h2>离开电脑，<br>也能接着做。</h2>
+    <details open><summary>查看 Codex 改了什么</summary><p>在小米 6 上打开项目，逐行看过代码，再决定要不要保存。使用 Codex 需要联网并登录。</p></details>
+    <details><summary>连回自己的 Mac</summary><p>先在 Mac 上开启配对，用同一局域网或 Tailscale 连接。你可以先看任务进度，需要操作时再授权远程控制。</p></details>
+    <details><summary>录下想法，转成文字</summary><p>录音时按一下侧键，标出重点。中文转写可以离线完成，核对后再让 Codex 总结，或把选中的录音发到已配对的 Mac。</p></details>
     <button class="text-link" id="try-desk">体验示例桌面 <i data-icon="out"></i></button>
   </section>
 </section>
 <section class="block dev" id="dev">
   <div class="wrap">
-    <div class="eyebrow">开放开发套件</div><h2>用法，由你定义。</h2>
+    <div class="eyebrow">开发工具</div><h2>写个应用，接个配件。</h2>
     <div class="dev-content">
       <div>
         <div class="devtabs" id="devtabs"><button data-dev="pack" class="active">应用包</button><button data-dev="board">硬件扩展</button><button data-dev="native">原生开发</button><button data-dev="voice">语音配件</button></div>
@@ -148,18 +138,28 @@
       </div>
       <div class="console"><div><span id="filename"></span><button id="copy-dev" aria-label="复制示例"><i data-icon="copy"></i></button></div><pre id="snippet"></pre></div>
     </div>
-    <div class="hardware"><div><h3>连接身边的硬件。</h3><p>给小米 6 接上独立供电的蓝牙扩展板，旋钮、按键和环境传感器就成了新的输入。先在这里检查组合。</p><div id="accessories" class="choices"></div><button class="text-link" id="board-download">下载 5 套固件与接线表 <i data-icon="download"></i></button></div><div class="ports"><div id="pinmap"></div><div id="pinstatus" aria-live="polite"></div></div></div>
+    <div class="hardware"><div><h3>加个旋钮，拧一拧就能调光。</h3><p>用蓝牙把小米 6 和独立供电的 ESP32 扩展板连起来，还能接按键、灯和温湿度传感器。选几样试试，看哪些接口能一起用。</p><div id="accessories" class="choices"></div><button class="text-link" id="board-download">下载 5 套固件与接线表 <i data-icon="download"></i></button></div><div class="ports"><div id="pinmap"></div><div id="pinstatus" aria-live="polite"></div></div></div>
   </div>
 </section>
+<a class="hub-pair wrap" href="companion/" aria-label="体验 Agent Hub 无线桌面伙伴">
+  <div class="hub-details">
+    <div class="eyebrow">Agent Hub · 无线桌面伙伴</div>
+    <h2>你忙你的，<br>我盯着进度。</h2>
+    <p class="hub-note">点一下眼睛，看看 Codex 跑到哪了。<br>有事等你确认，它就抬眼看你。</p>
+    <span class="text-link hub-jump">试试桌面伙伴 <i data-icon="out"></i></span>
+  </div>
+  <div class="hub-figure"><img src="companion/media/Orbit.webp" alt="带橙色按键的桌面伙伴正微笑着显示任务进度" width="2000" height="1600" loading="lazy"></div>
+</a>
+
 <section class="wrap block faq">
-  <h2>开始之前。</h2>
-  <details><summary>现在可以用到哪些功能？</summary><p>网页使用模拟读数，可以创作、运行、编辑、导入和导出小应用。Android 测试版可连接真实传感器。Mac 控制和蓝牙外设需要相应的设备、权限和配套程序。本站展示模拟数据，不会连接你的设备或账号。</p></details>
-  <details><summary>没有开发经验也可以用吗？</summary><p>可以。从应用画廊选择一个模板，更改颜色、按键和触发条件。也可以描述想法，由网页匹配模板，再编辑规则。安装前可以查看它需要哪些权限。</p></details>
-  <details><summary>需要额外购买 ESP32 吗？</summary><p>小米 6 本身就能运行工作台。只有外接通用引脚、灯或其他模块时才需要扩展板。纸墨主题模拟纸面阅读。外接墨水屏可手动保留任务数量，收起前请主动清屏。软件静音会停止应用采集，无法替代电气断麦开关。</p></details>
-  <details><summary>能做一个独立的语音挂件吗？</summary><p>可以从 SDK 中的 CoreS3 LITE 示例开始。触屏发起联网通话，询问运行中、待确认和异常数量。需要另配音频板、网络和模型服务。示例未验证实机通话。小米 6 上的录音和离线中文转写可独立使用。</p></details>
-  <details><summary>能直接用 iPhone Air 供电吗？</summary><p>仍需实测。Apple 对兼容小设备说明的 4.5 W 上限无法保证主板稳定开机。第一阶段保留小米 6 原电池验证，定制版先使用独立电源做负载测试。</p></details>
-  <details><summary>分享网页会发出我的应用吗？</summary><p>分享按钮只复制公开首页。预览库保存在当前浏览器，其他访客看不到你的草稿。需要分享作品时，请检查应用内容和权限，再导出 .orbit 文件。清除网站数据前请先备份。</p></details>
-  <details><summary>开发者能拿到什么？</summary><p>开放应用包规范、命令行工具、硬件通信协议、示例和开发文档。第三方组件遵循各自许可。演示应用仅在当前设备保存，可导出备份。</p></details>
+  <h2>常见问题</h2>
+  <details><summary>网页上能试什么？</summary><p>可以试用和修改 19 个应用模板，也能导入、导出应用。网页里的读数都是模拟的。要用真实传感器，需要 Android 测试版。远程控制和蓝牙配件还需要相应的设备和授权。</p></details>
+  <details><summary>不会写代码也能做吗？</summary><p>可以。挑一个模板，在「设计」里换颜色、改按键，或者设置什么时候提醒。也可以在工作台写下想法，让网页帮你挑模板。保存前可以检查应用需要哪些权限。</p></details>
+  <details><summary>要先买一块 ESP32 吗？</summary><p>不用。网页和小米 6 都能运行工作台。想接实体旋钮、指示灯或温湿度传感器时，再加扩展板。外接墨水屏断电后会保留画面，收起前记得清屏。</p></details>
+  <details><summary>能做一个独立的语音挂件吗？</summary><p>开发包里有 CoreS3 LITE 语音示例，可以试着问“还有几件事等我确认？”需要音频开发板、网络和模型服务，真机通话还没验证。软件静音只会停止应用采集，麦克风仍然通电。</p></details>
+  <details><summary>能直接用 iPhone Air 供电吗？</summary><p>还没验证 iPhone 的 USB-C 接口能否持续为主板供电。现阶段先用小米 6 的原电池或独立电源测试。</p></details>
+  <details><summary>分享网页，别人能看到我的草稿吗？</summary><p>看不到。分享链接只会打开公开首页，应用保存在当前浏览器里。想把作品发给别人，先检查内容和权限，再导出 .orbit 文件。清除浏览器数据前记得备份。</p></details>
+  <details><summary>开发包里有什么？</summary><p>包含应用格式说明、命令行工具、硬件通信协议、示例和文档。第三方组件沿用各自的许可。</p></details>
 </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#home"><i data-icon="orbit"></i>ORBIT <b>Open</b></a><div><a class="inline" target="_blank" rel="noopener noreferrer" href="https://github.com/joeyz8096/orbit-open">GitHub</a><button class="inline" data-share>分享网页</button><a class="inline to-top" aria-label="回到顶部" href="#home">回到顶部 <span>↑</span></a></div></div></footer>

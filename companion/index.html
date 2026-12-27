@@ -5,14 +5,14 @@
 <meta name="referrer" content="no-referrer">
 
 <title>Agent Hub · 无线桌面伙伴</title>
-<meta name="description" content="试试会抬眼提醒的桌宠，切换任务副屏与墨水屏预览，再翻到背面换上磁吸电源和旋钮。">
+<meta name="description" content="Codex 跑测试时，抬眼就能看到进度。点点桌宠的眼睛，试试任务提醒，再翻到背面换个旋钮。">
 <link rel="canonical" href="https://joeyz8096.github.io/orbit-open/companion/">
 <link rel="preload" as="image" href="media/Orbit-front.webp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ORBIT Open">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="Agent Hub · 无线桌面伙伴">
-<meta property="og:description" content="试试会抬眼提醒的桌宠，切换任务副屏与墨水屏预览，再翻到背面换上磁吸电源和旋钮。">
+<meta property="og:description" content="Codex 跑测试时，抬眼就能看到进度。点点桌宠的眼睛，试试任务提醒，再翻到背面换个旋钮。">
 <meta property="og:url" content="https://joeyz8096.github.io/orbit-open/companion/">
 <meta property="og:image" content="https://joeyz8096.github.io/orbit-open/companion/media/cover.jpg">
 <meta property="og:image:alt" content="带橙色按键的无线桌面伙伴正在等待下一步">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="desk.css"><script defer src="app.js"></script><script defer src="assembly.js"></script></head>
 <body>
 <header class="nav wrap"><a href="#desk" class="brand">Agent Hub<i></i></a>
-<nav aria-label="页面导航"><a href="#desk">桌面体验</a><a href="#modules">换配件</a><a href="#gallery">宣传图</a></nav>
+<nav aria-label="页面导航"><a href="#desk">试用</a><a href="#modules">配件</a><a href="#gallery">图集</a><a href="#resources">下载</a></nav>
 <div class="desk-tools"><a href="../" class="hub-return" aria-label="回到 ORBIT Open">‹ ORBIT Open</a><button type="button" class="companion-send" aria-label="分享桌面伙伴" id="shareDesk" title="分享桌面伙伴"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2M12 15V2m-4 4 4-4 4 4"/></svg></button><button class="iconbtn" id="expand" aria-label="只看小屏" title="只看小屏"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4m10-4h4v4M2 12v4h4m10-4v4h-4"/></svg>只看小屏</button></div></header>
 <main>
 <section id="desk" class="hero wrap">
@@ -59,9 +59,11 @@
 <span class="pill" id="connection">示例数据</span><span id="modeTag" class="modeTag">桌宠</span>
 </div>
 <div class="copy">
-<div class="eyebrow"><i></i><span id="edition">无线桌面伙伴</span></div>
+<div class="eyebrow"><i></i><span id="edition">无线桌面伙伴 · 概念预览</span></div>
 <h1 id="headline">你忙你的，<br>我盯着进度。</h1>
-<p id="intro">等你确认时，它会抬起眼睛。点一下看任务进度，再点一下打开示例对话。</p>
+<p id="intro">Codex 跑测试时，你可以先忙别的。<br>需要你确认时，它就抬眼看你。</p>
+<p class="display-example task-caption">测试跑到哪了？还剩多少额度？<br>小屏上都看得见。点一下任务，看看对话。</p>
+<p class="display-example paper-caption">用黑白两色显示进度和剩余额度。<br>这里模拟的是墨水屏效果。</p>
 <div class="switch" id="modes" role="group" aria-label="显示模式">
 <button data-mode="pet" aria-pressed="true">桌宠</button><button data-mode="task" aria-pressed="false">任务副屏</button><button data-mode="paper" aria-pressed="false">墨水屏</button></div>
 <div class="actions"><button class="mainbtn demoOnly" id="simulate">试试提醒<span>↗</span></button><a class="textlink" href="#modules">翻到背面 ↓</a></div>
@@ -71,9 +73,9 @@
 <div id="screenbar" hidden><button data-view="pet">桌宠</button><button data-view="task">进度</button><button data-view="paper">墨水</button><button id="exit">退出</button></div>
 <section class="hardware" id="modules"><div class="wrap modulegrid">
 <div class="modulecopy">
-<div class="eyebrow"><i></i>背面设计</div>
-<h2>电源贴左边，<br>右边留给你。</h2>
-<p>主机没有内置电池，四边也没有充电口。背面一边接收无线供电，另一边可以换配件。</p>
+<div class="eyebrow"><i></i>磁吸配件</div>
+<h2>左边装电源，<br>右边换配件。</h2>
+<p>电池放在可拆的磁吸背板里。右边装个旋钮，就能转着切换任务，也可以换成穿带板。</p>
 <div class="control"><label>供电</label><div class="choices" id="power"><button data-value="tile" aria-pressed="true">磁吸电源</button><button data-value="puck" aria-pressed="false">桌面圆盘</button><button data-value="off" aria-pressed="false">取下</button></div></div>
 <div class="control"><label>配件</label><div class="choices" id="accessory"><button data-value="dial" aria-pressed="true">旋钮</button><button data-value="strap" aria-pressed="false">穿带板</button><button data-value="off" aria-pressed="false">留空</button></div></div>
 <div class="control"><label>底座</label><div class="choices" id="stand"><button data-value="yes" aria-pressed="true">双脚</button><button data-value="no" aria-pressed="false">取下</button></div></div>
@@ -86,7 +88,7 @@
 </div>
 </div></section>
 <section class="wrap gallery" id="gallery">
-<div class="galleryhead"><div><div class="eyebrow"><i></i>宣传图</div><h2>放在电脑旁。</h2></div><p>正面看任务，背面换配件。<br>点开图片可查看高清原图。</p></div>
+<div class="galleryhead"><div><div class="eyebrow"><i></i>产品图集</div><h2>放在电脑旁，刚刚好。</h2></div><p>点开图片，看看细节。</p></div>
 <div class="posters">
 <a href="media/Agent-Hub-Desk-Poster.png" target="_blank" rel="noopener"><img alt="你忙你的，我盯着进度。桌宠宣传图" loading="lazy" width="1122" height="1402" src="media/Agent-Hub-Desk-Poster.webp"></a>
 <a href="media/Agent-Hub-Rear-Poster.png" target="_blank" rel="noopener"><img alt="背面一贴，就能供电。无线模块宣传图" loading="lazy" width="1122" height="1402" src="media/Agent-Hub-Rear-Poster.webp"></a>
@@ -98,11 +100,11 @@
 </div>
 </section>
 <section id="resources" class="wrap files">
-<h2>把模型带走。</h2>
+<h2>想试着做一个？</h2>
 <div class="filelist"><div><b>彩色 3D 模型</b><a href="files/Orbit.usdz" rel="ar">苹果预览 ↗</a><a href="files/Orbit.glb" download>GLB ↓</a></div>
 <div><b>主机与两块背板</b><a href="files/Companion.step" download>总装 STEP ↓</a></div>
 <div><b>3D 打印试装包</b><a href="files/Print.zip" download>STL、STEP 与 DXF ↓</a></div></div>
-<p>主机外形 117 × 70 × 8.5 毫米，不含按键、背板和底座。先打印 Fit 文件夹里的 00 小试片核对孔径。无线供电、旋钮和墨水屏是设计设想，未做硬件实测。</p>
+<p>机身尺寸为 117 × 70 × 8.5 毫米，不含按键、背板和底座。打印前，先用 Fit 文件夹里的 00 号试片检查孔径。</p><p>无线供电、旋钮和墨水屏还在设计中，尚未做实机测试。</p>
 </section></main>
 <footer class="wrap"><a href="#desk" class="brand">Agent Hub<i></i></a><span>桌面版 · 外观与交互原型</span><a href="../">返回 ORBIT Open</a><a href="#desk">回到顶部 ↑</a></footer>
 <dialog id="conversation"><div class="modalHead"><span>Codex · 对话演示</span><button aria-label="关闭" id="dismiss">×</button></div>

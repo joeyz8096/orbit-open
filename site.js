@@ -13,7 +13,7 @@ modal.onclose=()=>{$('#modal-body').innerHTML='';modal.className='';};
 modal.onclick=e=>{if(e.target!==modal)return;const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss();};
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',String($('#nav').classList.toggle('open')));
 $$('#nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');});
-const pics=[['hero','暖白色 · 背贴形态'],['flat','正视图 · 独立触屏'],['side','侧视图 · 短线供电']];
+const pics=[['hero','背面 · 磁吸安装'],['flat','正视图 · 独立触屏'],['side','侧视图 · USB-C 供电']];
 let angle=0,picTimer;
 const visual=$('#hero-img');
 function picture(index){
@@ -108,6 +108,15 @@ function sensors(p){
  }else if(p.view==='dial'){status('左右滑动刻度，或模拟实体旋钮');add('左转',()=>player.send('dial',{turn:-10}));add('右转',()=>player.send('dial',{turn:10}));}
  else{status('模拟模式 · 试试橙色侧键');add('按一下',()=>player.key(key));add('重新运行',()=>pick(app));}
 }
+// Keep each suggested prompt reproducible by the browser's offline template matcher.
+const prompts={
+ level:'做个水平仪，放平了就轻轻震一下。',focus:'专注 25 分钟，时间到了提醒我。',memo:'录音时，按一下侧键标记重点。',
+ friend:'做个语音助手，能读简报。',flow:'有任务等我确认时，震一下。',pal:'让桌宠跟着任务换表情。',
+ photo:'拍张照片，再问个问题。',deck:'把常用的快捷键放在一起。',code:'在小屏上打开终端。',mac:'连回我的 Mac 看桌面。',
+ dial:'做个调光旋钮，转一转就能调亮灯。',climate:'做个气象站，太热时亮灯。',light:'光线太暗时提醒我。',
+ pressure:'告诉我现在的气压。',counter:'按一下就加一，帮我计数。',tag:'碰一碰 NFC 标签，记一次。',
+ place:'打开时显示我所在的坐标。',beacon:'有待确认的事项时，让旋钮亮灯。',switch:'做两个开关，分别控制 D0 和 D1。'
+};
 function pick(raw,go=false){
  const p=O.validate(raw);if(player)player.dispose();app=p;
  $('#appname').value=p.name;$('#revision').value=p.version;$('#json').value=JSON.stringify(p,null,2);
@@ -115,7 +124,7 @@ function pick(raw,go=false){
  $$('#colors button').forEach(b=>b.onclick=()=>pick({...app,color:b.dataset.color}));
  player=OrbitPlay($('#sim'),app,{theme,sim:true,status,effect:(op,v)=>{if(op==='workspace')previewPage(v);}});
  sensors(p);note('');
- if(go){mode('create');$('#idea').value=p.summary;$('#studio').scrollIntoView({block:'start'});}
+ if(go){mode('create');$('#idea').value=prompts[p.id]||p.summary;$('#provider').value='local';$('#studio').scrollIntoView({block:'start'});}
 }
 function mode(name){
  current=name;$$('.panel').forEach(p=>p.hidden=p.id!==name);
@@ -128,7 +137,15 @@ $('#edit-rules').onclick=()=>{
  dialog('触发规则','<div id="rules"></div>');
  OrbitRules($('#rules'),app,p=>{pick(p);dismiss();note('已更新预览。安装或导出，即可保存。');showResult();});
 };
-$$('[data-studio]').forEach(b=>b.onclick=()=>{mode('create');$('#studio').scrollIntoView();});
+$$('[data-studio]').forEach(b=>b.onclick=()=>{
+ if(b.closest('.hero-actions')){
+   pick(O.get(b.dataset.studio),true);
+   showResult();
+ }else{
+   mode('create');
+   $('#studio').scrollIntoView();
+ }
+});
 $('#appname').onchange=$('#revision').onchange=()=>{
  try{pick({...app,name:$('#appname').value.trim(),version:Number($('#revision').value)});}catch(e){note(e.message,true);}
 };
@@ -161,15 +178,15 @@ async function create(){
  try{
    if($('#provider').value==='ai'&&ai){
      const req=cancel=new AbortController();
-     note('正在生成应用规则…');$('#generate').innerHTML=icon('stop');
+     note('正在生成应用规则…');$('#generate').innerHTML='停止 '+icon('stop');$('#generate').setAttribute('aria-label','停止生成');
      const next=await ai.json(O.prompt(text),{signal:req.signal,modelTier:'quick'});
      if(req.signal.aborted)return;
      if(next.error)throw Error(String(next.error).slice(0,140));
      pick(O.validate(next,true));note('AI 草稿已生成。查看源码后再安装。');
-   }else{pick(O.compile(text));note('已在本地生成「'+app.name+'」预览');}
+   }else{pick(O.compile(text));note('正在预览「'+app.name+'」');}
    showResult();
  }catch(e){note(e.name==='AbortError'?'已停止':e.message,true);}
- finally{cancel=null;$('#generate').innerHTML=icon('arrow');}
+ finally{cancel=null;$('#generate').innerHTML='预览 '+icon('arrow');$('#generate').setAttribute('aria-label','生成预览');}
 }
 $('#make').onsubmit=e=>{e.preventDefault();create();};
 $('#idea').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();create();}};
@@ -202,17 +219,29 @@ function shelf(){
 pick(O.get('level'));mode('create');
 
 
-const catalog=[['全部',[]],['生活',['level','focus','light','pressure','place','counter','tag']],['创作',['memo','friend','photo','pal']],['工作',['flow','deck','code','mac']],['扩展板',['dial','climate','beacon','switch']]];
-const featured=['level','focus','memo','pal','mac','dial'];
+const catalog=[['精选',[]],['生活',['level','focus','light','pressure','place','counter','tag']],['创作',['memo','friend','photo','pal']],['工作',['flow','deck','code','mac']],['扩展板',['dial','climate','beacon','switch']]];
+const featured=['level','focus','dial'];
+const captions={
+ level:'挂画时，放平了就震一下。',focus:'按一下侧键，开始或暂停计时。',dial:'拧动旋钮，调一调灯光亮度。',
+ friend:'问问还有几件事等你确认。',pal:'任务变了，它的表情也会变。',deck:'项目、文件和终端，一点就开。',
+ climate:'看温湿度，太热时亮灯提醒。',beacon:'有事等你确认，旋钮就亮起来。',place:'打开看坐标，退出就停止定位。',
+ code:'打开终端，接着写代码。',pressure:'看看现在的气压有多高。',tag:'碰一下记一次，只计次数。',switch:'给两个设备各安排一个开关。'
+};
 let category=0,all=false;
 function gallery(){
- $$('#categories button').forEach((e,i)=>e.classList.toggle('active',i===category));
+ const featuredOnly=!category&&!all;
+ $('#templates').classList.toggle('featured',featuredOnly);
+ $$('#categories button').forEach((e,i)=>{
+   e.classList.toggle('active',i===category);
+   e.setAttribute('aria-pressed',String(i===category));
+   if(!i)e.textContent=all?'全部':'精选';
+ });
  const list=category?catalog[category][1].map(O.get):all?O.templates:featured.map(O.get);
  $('#all-apps').hidden=category>0;
- $('#all-apps').innerHTML=all?'收起应用 '+icon('minus'):'查看全部 '+O.templates.length+' 个应用 '+icon('down');
+ $('#all-apps').innerHTML=all?'只看精选 '+icon('minus'):'查看全部 '+O.templates.length+' 个应用 '+icon('down');
  $('#templates').innerHTML=list.map(p=>{
-   const visual=({level:'<div class="visual-meter"></div>',focus:'<div class="visual-arc">25:00</div>',memo:'<div class="bars">'+[12,33,48,26,16,51,92,62,38,23,45,22,14].map(h=>'<i style="--height:'+h+'px"></i>').join('')+'</div>',pal:'<div class="eyes"><i></i><i></i></div>'})[p.id]||icon(appIcon(p),73,1.25);
-   return '<button class="example" data-template="'+p.id+'"><div class="example-visual" style="--tint:'+p.color+'">'+visual+'</div><div><b>'+esc(p.name)+'</b><span class="round">'+icon('out',18)+'</span><small>'+esc(p.summary)+'</small></div></button>';
+   const visual=({dial:'<div class="visual-dial"></div>',level:'<div class="visual-meter"></div>',focus:'<div class="visual-arc">25:00</div>',memo:'<div class="bars">'+[12,33,48,26,16,51,92,62,38,23,45,22,14].map(h=>'<i style="--height:'+h+'px"></i>').join('')+'</div>',pal:'<div class="eyes"><i></i><i></i></div>'})[p.id]||icon(appIcon(p),73,1.25);
+   return '<button class="example" data-template="'+p.id+'"><div class="example-visual" aria-hidden="true" style="--tint:'+p.color+'">'+visual+'</div><div><b>'+esc(p.name)+'</b><span class="round">'+icon('out',18)+'</span><small>'+esc(captions[p.id]||p.summary)+'</small></div></button>';
  }).join('');
  $$('#templates button').forEach(b=>b.onclick=()=>{pick(O.get(b.dataset.template),true);showResult();});
 }
@@ -220,10 +249,10 @@ $('#categories').innerHTML=catalog.map(c=>'<button>'+c[0]+'</button>').join('');
 $$('#categories button').forEach((b,i)=>b.onclick=()=>{category=i;gallery();});
 $('#all-apps').onclick=()=>{all=!all;gallery();if(!all)$('#gallery').scrollIntoView();};gallery();
 const dev={
- voice:['想把它做成能说话的桌宠？给 CoreS3 LITE 接入实验版实时语音，问一句“还有几项待确认”。先在本机试四个匿名计数。','CoreS3 LITE  /  示例','python3 sdk/live_counts.py --demo --preview\n\nAH1 D 2 0 1 0\n\n运行中 2    待审批 0\n待输入 1    异常 0'],
- pack:['用一句话生成应用，再用本地工具检查、预览和打包。小应用以可读的规则保存，你可以逐条修改，也可以分享给另一台设备。','Terminal','./sdk/orbit create "做个水平仪"\n./sdk/orbit check level.json\n./sdk/orbit pack level.json\n./sdk/orbit preview level.orbit'],
- board:['可选的 XIAO ESP32-S3 通过蓝牙连接，给旋钮、灯、温湿度和通用引脚提供接口。手机的 USB-C 可继续用于外接供电。','level.orbit  /  rules','{\n  "on": "motion", "edge": true,\n  "if": ["tilt", "<=", 1.5],\n  "do": [["buzz", 55], ["led", "green"]]\n}'],
- native:['在 Android 上通过 AIDL 查询设备能力，提交应用草稿。用随附的装箱计数器试一次。Python 工具还能把匿名任务数量导出成状态卡。','IOrbit.aidl','interface IOrbit {\n  String capabilities();\n  String snapshot();\n  boolean preview(String orbitJson);\n}']};
+ voice:['“还有几件事等我确认？”用 CoreS3 LITE 试做语音挂件。先在电脑上预览四项任务数量，再接入实验版实时语音。','CoreS3 LITE  /  示例','python3 sdk/live_counts.py --demo --preview\n\nAH1 D 2 0 1 0\n\n运行中 2    待审批 0\n待输入 1    异常 0'],
+ pack:['以水平仪为例，你可以自己设定倾斜几度时提醒。用这组命令创建、检查、打包和预览应用。','Terminal','./sdk/orbit create "做个水平仪"\n./sdk/orbit check level.json\n./sdk/orbit pack level.json\n./sdk/orbit preview level.orbit'],
+ board:['比如，倾斜角度小于或等于 1.5° 时，震一下并亮绿灯。用蓝牙连接 XIAO ESP32-S3，手机的 USB-C 口就能留给电源。','level.orbit  /  rules','{\n  "on": "motion", "edge": true,\n  "if": ["tilt", "<=", 1.5],\n  "do": [["buzz", 55], ["led", "green"]]\n}'],
+ native:['想在自己的 Android 应用里调用背屏？从装箱计数器示例开始，用 AIDL 查询设备支持的功能，再把草稿发到背屏预览。','IOrbit.aidl','interface IOrbit {\n  String capabilities();\n  String snapshot();\n  boolean preview(String orbitJson);\n}']};
 function devMode(k){let [p,f,c]=dev[k];$('#devdesc').textContent=p;$('#filename').textContent=f;$('#snippet').textContent=c;$$('[data-dev]').forEach(b=>b.classList.toggle('active',b.dataset.dev===k));}
 $$('[data-dev]').forEach(b=>b.onclick=()=>devMode(b.dataset.dev));devMode('pack');$('#copy-dev').onclick=()=>copy($('#filename').textContent.includes('CoreS3')?$('#snippet').textContent.split('\n')[0]:$('#snippet').textContent);
 function asset(name){
