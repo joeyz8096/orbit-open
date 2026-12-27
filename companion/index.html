@@ -76,15 +76,15 @@
 <div class="eyebrow"><i></i>磁吸配件</div>
 <h2>左边装电源，<br>右边换配件。</h2>
 <p>电池放在可拆的磁吸背板里。右边装个旋钮，就能转着切换任务，也可以换成穿带板。</p>
-<div class="control"><label>供电</label><div class="choices" id="power"><button data-value="tile" aria-pressed="true">磁吸电源</button><button data-value="puck" aria-pressed="false">桌面圆盘</button><button data-value="off" aria-pressed="false">取下</button></div></div>
-<div class="control"><label>配件</label><div class="choices" id="accessory"><button data-value="dial" aria-pressed="true">旋钮</button><button data-value="strap" aria-pressed="false">穿带板</button><button data-value="off" aria-pressed="false">留空</button></div></div>
-<div class="control"><label>底座</label><div class="choices" id="stand"><button data-value="yes" aria-pressed="true">双脚</button><button data-value="no" aria-pressed="false">取下</button></div></div>
+<div class="control"><label>供电</label><div class="choices" id="power" role="group" aria-label="选择供电方式"><button data-value="tile" aria-pressed="true">磁吸电源</button><button data-value="puck" aria-pressed="false">桌面圆盘</button><button data-value="off" aria-pressed="false">取下</button></div></div>
+<div class="control"><label>配件</label><div class="choices" id="accessory" role="group" aria-label="选择右侧配件"><button data-value="dial" aria-pressed="true">旋钮</button><button data-value="strap" aria-pressed="false">穿带板</button><button data-value="off" aria-pressed="false">留空</button></div></div>
+<div class="control"><label>底座</label><div class="choices" id="stand" role="group" aria-label="选择底座"><button data-value="yes" aria-pressed="true">双脚</button><button data-value="no" aria-pressed="false">取下</button></div></div>
 <p id="configNote" aria-live="polite">左边是可拆的无线电源，右边的旋钮用来切换任务。</p>
 </div>
 <div class="model" id="model">
 <div id="viewport" aria-label="模型视图，拖动旋转。也可以使用下方按钮切换视角。" tabindex="0"><img id="still" width="2000" height="1600" loading="lazy" src="media/Orbit-rear.webp" alt="屏幕背面的无线供电模块与控制旋钮"><div id="world" hidden></div></div>
 <div id="modelNote" class="pill">背面 · 可旋转</div>
-<div class="orbitControls"><button id="explode" aria-pressed="false">拆开看</button><button id="flip">看正面</button><button id="reset">复位</button></div>
+<div class="orbitControls" role="group" aria-label="模型操作"><button id="explode" aria-pressed="false">拆开看</button><button id="flip">看正面</button><button id="reset">复位</button></div>
 </div>
 </div></section>
 <section class="wrap gallery" id="gallery">
