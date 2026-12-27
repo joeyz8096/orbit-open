@@ -655,13 +655,13 @@ function mount(root,opt={}) {
       notify('请先选择可用任务');return;
     }
     if(demo){
-      showSheet('示例对话');
+      showSheet('示例任务');
       const summary=document.createElement('p');
       summary.textContent=(current.name||'示例任务')+' · '+rowLabel(current);
       const explain=document.createElement('p');
-      explain.textContent='这是本地演示，不会打开真实会话或批准操作。';
+      const detail=opt.taskDetail(current);explain.textContent=detail.text;
       el.list.append(summary,explain);
-      listButton('返回任务屏','',false,()=>closeDialog());
+      listButton(detail.action,'',false,()=>{closeDialog();detail.run();});
       return;
     }
     opening=true;
@@ -990,8 +990,13 @@ global.AgentHubDeck={mount,example,switcher};
     usage:'点用量标题，切换统计范围。',
     paper:'墨水屏预览，任务有变化就刷新。'
   };
-  let blocked=false, timer, visible=true;
-  function show({mode,provider,watching}){
+  let blocked=false, timer, visible=true, scenario=scene.value;
+  function show({mode,provider,watching,pin,selected}){
+    // Never display a Codex status above a different assistant or a pinned task.
+    const custom=provider!=='codex'||pin||selected==='example-2';
+    const shared=scenario==='follow'||scenario==='xiaoju';
+    const label=custom&&!shared?'custom':scenario;
+    if(scene.value!==label)scene.value=label;
     const hub=provider==='dsh';
     tabs.forEach(b=>b.setAttribute('aria-pressed',String(!hub && b.dataset.pet===mode)));
     clients.forEach(b=>b.setAttribute('aria-pressed',String((watching?'dsh':provider)===b.dataset.client)));
@@ -1021,10 +1026,58 @@ global.AgentHubDeck={mount,example,switcher};
     deck.resize();
     $('full').focus({preventScroll:true});
   });
+  function taskDetail(row){
+    const other={
+      'example-2':'会议录音已经分段。下一步可以把讨论结论和待办事项分开整理。',
+      'wb-example':row.state==='approval'?'周报已经写好，正在等你核对下周的安排。':'简报已经整理好，分为本周进展、待解决的问题和下周计划。',
+      'wb-earlier':'客户反馈已按主题归类，随时可以接着整理。',
+      'claude-example':row.state==='running'?'正在把各页面重复使用的按钮整理成一个组件。':'上次整理到了按钮样式，下一步可以检查它在手机上的显示。'
+    };
+    const steps={
+      running:['4 项测试已通过 3 项，还剩一次手机登录测试。','试试确认提醒','ask'],
+      approval:['前三项都通过了。要用测试账号完成最后一次手机登录吗？','模拟确认并继续','done'],
+      done:['4 项测试全部通过，手机登录也正常。','重新演示','working'],
+      error:['最后一项没通过，手机登录后没有跳回首页。','模拟重试','working'],
+      idle:['测试页面已准备好，等待开始。','模拟开始测试','working']
+    };
+    const [message,action,next]=row.id==='example-1'?steps[row.state]||[]:[other[row.id]];
+    return {
+      text:message||'这是一项示例任务，可以回到小屏查看进度。',
+      action:action||'返回任务屏',
+      run:()=>{
+        if(next)runScene(next);
+        deck.setMode('task');
+      }
+    };
+  }
   const deck=api.mount(glass,{
+    taskDetail,
     mode:'pet',provider:'codex',demo:true,initial:api.example('working'),
     onState:show,onHide:privacy,full:expand,
     onExit:()=>zoom.open?zoom.close():deck.choose('codex','pet')
+  });
+  // Keep the renderer in place. A native dialog can use the whole viewport even
+  // when the display on the model is only 150 pixels tall.
+  const sheet=glass.querySelector('.ahd-dialog');
+  const panel=document.createElement('dialog');
+  panel.id='pet-panel';
+  panel.setAttribute('aria-labelledby','pet-panel-title');
+  sheet.querySelector('[data-e="dialogTitle"]').id='pet-panel-title';
+  for(const attr of ['role','aria-modal','aria-label'])sheet.removeAttribute(attr);
+  sheet.replaceWith(panel);
+  panel.append(sheet);
+  const syncPanel=()=>{
+    if(sheet.hidden){
+      if(panel.open)panel.close();
+    }else if(!panel.open)panel.showModal();
+  };
+  new MutationObserver(syncPanel).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+  panel.addEventListener('cancel',e=>{
+    e.preventDefault();
+    deck.dispatch('dismiss');
+  });
+  panel.addEventListener('click',e=>{
+    if(e.target===panel)deck.dispatch('dismiss');
   });
   $('full').onclick=expand;
   $('close').onclick=()=>zoom.close();
@@ -1035,9 +1088,12 @@ global.AgentHubDeck={mount,example,switcher};
     deck.choose(b.dataset.client,deck.state().mode);
     glass.focus({preventScroll:true});
   });
-  scene.onchange=()=>{
+  scene.onchange=()=>runScene(scene.value);
+  function runScene(key){
     clearInterval(timer);
-    const key=scene.value, sample=api.example(key);
+    if(key==='custom')return;
+    scenario=key;
+    const sample=api.example(key);
     if(key==='xiaoju'){
       const phases=['listening','thinking','speaking'];
       let phase=0;
@@ -1049,11 +1105,11 @@ global.AgentHubDeck={mount,example,switcher};
         deck.update(sample);
       },2600);
     }
-    deck.dispatch('auto');
     deck.update(sample);
     deck.choose(key==='follow'?'watch':key==='xiaoju'?'dsh':'codex',key==='low'?'usage':'pet');
+    deck.dispatch('auto');
     scene.blur();
-  };
+  }
   const head=document.querySelector('.global'), nav=document.getElementById('nav');
   const closeNav=()=>{
     nav.classList.remove('open');

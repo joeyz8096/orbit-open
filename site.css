@@ -787,3 +787,65 @@ body>.ahd-behind{visibility:hidden!important;pointer-events:none!important}
  .pet-tabs button svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){.global,.pet-next svg{transition:none}}
+
+/* The task picker and example conversation sit above the model, with room for touch. */
+#pet-panel{
+ position:fixed;inset:0;margin:auto;padding:0;border:0;overflow:hidden;
+ width:min(460px,calc(100vw - 36px));max-width:none;max-height:calc(100dvh - 32px);
+ border-radius:26px;color:#1c201d;color-scheme:light;background:#faf9f5;
+ box-shadow:0 24px 100px #14110940,0 1px 3px #1411091a;
+ font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;text-align:left
+}
+#pet-panel::backdrop{background:#16171457;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#pet-panel .ahd-dialog{position:static;width:100%;height:auto;background:none;padding:0;color:inherit}
+#pet-panel .ahd-sheet{width:100%;max-height:calc(100dvh - 32px);background:transparent;border:none;border-radius:0;box-shadow:none}
+#pet-panel .ahd-dialogtop{border:0;padding:18px 18px 14px 24px}
+#pet-panel-title{font-size:19px;letter-spacing:-.02em;font-weight:620}
+#pet-panel .ahd-dialogtop button{position:relative;border-radius:50%;color:#44453e;background:#ebeae4;width:34px;height:34px}
+#pet-panel .ahd-dialogtop button:after{position:absolute;content:"";inset:-6px}
+#pet-panel .ahd-dialogtop button svg{width:17px;height:17px}
+#pet-panel .ahd-switch{padding:0 14px;border:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#pet-panel .ahd-choice{width:100%;flex-direction:column;justify-content:center;gap:6px;height:71px;border-radius:16px;color:#55564e;font-size:13px}
+#pet-panel .ahd-choice svg:not(.ahd-facesvg){display:block;margin:0;height:22px;width:22px;color:currentColor}
+#pet-panel .ahd-choice[aria-pressed=true]{color:#fffdf6;background:#202321}
+#pet-panel .ahd-choice[aria-pressed=true] svg{color:var(--ink-actor)}
+#pet-panel .ahd-list{padding:16px 16px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;min-height:0}
+#pet-panel .ahd-list:empty{padding-top:0}
+#pet-panel .ahd-row{flex:none;color:#272922;min-height:51px;gap:12px;border-radius:13px;padding:12px 14px;background:transparent}
+#pet-panel .ahd-row span{font-size:15px;line-height:1.35;letter-spacing:-.015em}
+#pet-panel .ahd-row small{font-size:13px;color:#66675f}
+#pet-panel .ahd-row[aria-pressed=true]{background:#e4ede8;color:#14513f}
+#pet-panel .ahd-row[aria-pressed=true] small{color:#23654f}
+#pet-panel .ahd-list p{padding-inline:8px;color:#52564f}
+#pet-panel .ahd-list p:first-child{font-size:17px;font-weight:610;color:#20231f}
+#pet-panel .ahd-list:has(p){padding-top:0}
+#pet-panel .ahd-list p+.ahd-row{justify-content:center;gap:0;background:#212522;color:#fffef9;border-radius:32px;min-height:46px;margin-top:12px}
+#pet-panel .ahd-list p+.ahd-row:hover{background:#333b35}
+#pet-panel .ahd-list p+.ahd-row small{display:none}
+#pet-panel button:focus-visible{outline:2px solid #20887a}
+.pet-unit .ahd-petsource:after{content:"";position:absolute;inset:-7px -5px}
+@media(hover:hover){
+ #pet-panel button:not([aria-pressed=true]):hover{background:#efeee8}
+}
+@media(max-width:600px){
+ #pet-panel{width:100%;inset:auto 0 0;border-radius:26px 26px 0 0;max-height:calc(100dvh - 12px)}
+ #pet-panel .ahd-sheet{max-height:calc(100dvh - 12px)}
+ #pet-panel .ahd-dialogtop{padding:20px 20px 16px 23px}
+}
+@media(max-width:365px){
+ #pet-panel .ahd-switch{padding-inline:8px;gap:2px}
+ #pet-panel .ahd-choice{font-size:11.5px}
+ #pet-panel .ahd-list{padding-inline:10px}
+ #pet-panel .ahd-row{gap:6px;padding-inline:10px}
+}
+@media(max-height:435px){
+ #pet-panel .ahd-dialogtop{padding:9px 14px 8px 19px}
+ #pet-panel .ahd-choice{height:44px;flex-direction:row;gap:4px;font-size:12px}
+ #pet-panel .ahd-choice svg:not(.ahd-facesvg){width:16px;height:16px}
+ #pet-panel .ahd-list{padding-block:8px 12px}
+ #pet-panel .ahd-row{min-height:44px;padding-block:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #pet-panel[open]{animation:pet-open .23s cubic-bezier(.22,.77,.28,1)}
+ @keyframes pet-open{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+}
