@@ -259,7 +259,7 @@ const dev={
  pack:['从一个 25 分钟的专注钟开始。用这组命令创建、检查、打包和预览应用。','Terminal','./sdk/orbit create "专注 25 分钟"\n./sdk/orbit check focus.json\n./sdk/orbit pack focus.json\n./sdk/orbit preview focus.orbit'],
  board:['比如，倾斜角度小于或等于 1.5° 时，震一下并亮绿灯。用蓝牙连接 XIAO ESP32-S3，手机的 USB-C 口就能留给电源。','level.orbit  /  rules','{\n  "on": "motion", "edge": true,\n  "if": ["tilt", "<=", 1.5],\n  "do": [["buzz", 55], ["led", "green"]]\n}'],
  native:['想在自己的 Android 应用里调用背屏？从装箱计数器示例开始，用 AIDL 查询设备支持的功能，再把草稿发到背屏预览。','IOrbit.aidl','interface IOrbit {\n  String capabilities();\n  String snapshot();\n  boolean preview(String orbitJson);\n}']};
-function devMode(k){let [p,f,c]=dev[k];$('#devdesc').textContent=p;$('#filename').textContent=f;$('#snippet').textContent=c;$$('[data-dev]').forEach(b=>b.classList.toggle('active',b.dataset.dev===k));}
+function devMode(k){let [p,f,c]=dev[k];$('#devdesc').textContent=p;$('#filename').textContent=f;$('#snippet').textContent=c;$$('[data-dev]').forEach(b=>{const active=b.dataset.dev===k;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});}
 $$('[data-dev]').forEach(b=>b.onclick=()=>devMode(b.dataset.dev));devMode('pack');$('#copy-dev').onclick=()=>copy($('#filename').textContent.includes('CoreS3')?$('#snippet').textContent.split('\n')[0]:$('#snippet').textContent);
 function asset(name){
  const a=document.createElement('a');

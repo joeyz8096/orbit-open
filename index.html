@@ -177,7 +177,7 @@
     <h2>开发者工具</h2>
     <div class="dev-content">
       <div>
-        <div class="devtabs" id="devtabs"><button data-dev="pack" class="active">应用包</button><button data-dev="board">硬件扩展</button><button data-dev="native">原生开发</button><button data-dev="voice">语音配件</button></div>
+        <div class="devtabs" id="devtabs" role="group" aria-label="选择开发示例"><button data-dev="pack" class="active" aria-pressed="true">应用包</button><button data-dev="board" aria-pressed="false">硬件扩展</button><button data-dev="native" aria-pressed="false">原生开发</button><button data-dev="voice" aria-pressed="false">语音配件</button></div>
         <p id="devdesc"></p>
         <div class="row"><button class="pill white" id="sdk"><i data-icon="download"></i>下载 SDK</button><button class="text-link" id="dev-help">开发指南 <i data-icon="right"></i></button></div>
       </div>
@@ -213,5 +213,5 @@
 <input hidden type="file" id="filein" accept=".orbit,.json,application/json">
 <div id="toast" role="status"></div>
 <script src="ui.js"></script><script src="orbit.js"></script><script src="library.js"></script><script src="runtime.js"></script>
-<script src="rules.js"></script><script src="viewer.js?v=20261228a"></script><script src="site.js"></script>
+<script src="rules.js"></script><script src="viewer.js?v=20261228a"></script><script src="site.js?v=20261228b"></script>
 </body></html>
