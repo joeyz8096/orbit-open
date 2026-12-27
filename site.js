@@ -132,7 +132,8 @@ $('#edit-rules').onclick=()=>{
 };
 $$('[data-studio]').forEach(b=>b.onclick=()=>{
  mode('create');
- $('#studio').scrollIntoView();
+ $('#studio').scrollIntoView({block:'start'});
+ $('#studio-title').focus({preventScroll:true});
 });
 $('#surface').onchange=e=>{theme=e.target.value;player.theme(theme);};
 $('#keyaction').onchange=e=>key=e.target.value;
