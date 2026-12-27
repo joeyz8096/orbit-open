@@ -320,7 +320,16 @@ function pins(){
  $('#pinstatus').textContent=problems.join(' ')||('推荐固件 · '+profile+'。'+(outputs?'D3 已分配给调光。':screen?'墨水屏占用 6 个直连引脚。':'')+'已检查引脚与地址，接线和供电需实测。');
 }
 $$('#accessories button').forEach((b,i)=>b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);pins();});pins();
-OrbitViewer();
+// Keep the desk companion fast to first paint. The poster is already visible,
+// so initialise the heavier 3D scene only when the next screen is actually seen.
+if('IntersectionObserver' in window){
+ const viewerObserver=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   viewerObserver.disconnect();
+   OrbitViewer();
+ },{threshold:.05});
+ viewerObserver.observe($('#appearance'));
+}else OrbitViewer();
 
 })();
 
