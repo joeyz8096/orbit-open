@@ -1,0 +1,32 @@
+# ORBIT Open
+
+[**在浏览器中体验 ORBIT Open →**](https://joeyz8096.github.io/orbit-open/)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[3D 外观](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
+
+[![ORBIT Open 磁吸背屏概念图](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
+
+这是一个可编程磁吸背屏的交互原型。电脑和手机均可访问，无需安装应用或登录。
+
+## 试试做一个水平仪
+
+1. 打开[工作台](https://joeyz8096.github.io/orbit-open/#studio)，输入「做一个放平时振动的水平仪」，生成预览。
+2. 在「设计」里编辑触发规则，改变容差或增加一个灯光动作。
+3. 打开「模拟输入」改变姿态，或切到「体验完整桌面」查看已保存的应用。
+
+网页通过本地模板生成预览，使用模拟的任务、文件和传感器读数。应用保存在当前浏览器，分享首页不会附带草稿。要交流自己的应用，可以导出 `.orbit` 文件，在另一台设备上导入并检查权限。
+
+## 开发资料
+
+| 下载 | 内容 |
+|---|---|
+| [SDK](https://joeyz8096.github.io/orbit-open/downloads/ORBIT-SDK.zip) | 19 个应用、规则格式、命令行、Android 示例及语音配件适配示例 |
+| [ESP32-S3 固件](https://joeyz8096.github.io/orbit-open/downloads/ORBIT-Firmware.zip) | 五套 XIAO ESP32-S3 配置、源代码和接线说明 |
+| [外观模型和纸样](https://joeyz8096.github.io/orbit-open/downloads/ORBIT-Design.zip) | GLB、USDZ、STEP、占位模型及 1∶1 打印稿 |
+
+[校验文件](downloads/SHA256SUMS.txt)　·　[Three.js 许可](assets/THREE-LICENSE)
+
+下载包用于开发验证。上板前请先核对板型、引脚和供电。小屏、磁吸、整机装配和无电池运行仍需实机验证。网页不包含 Android 主程序、Mac 配对程序或在线模型服务。
+
+## 在本地查看
+
+在仓库根目录运行 `python3 -m http.server 8080 --bind 127.0.0.1`，打开本机 8080 端口。仓库内容可直接作为静态网站托管，无需构建或填写密钥。
+

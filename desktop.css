@@ -1,0 +1,45 @@
+.desktop{width:100%;height:100%;background:#fbfaf8;color:#1d1e20;display:flex;flex-direction:column;overflow:hidden;text-align:left;font:400 1em/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;isolation:isolate;--dt-line:#2221}
+.desktop *{box-sizing:border-box}
+.desktop svg{width:1.27em;height:1.27em;flex-shrink:0;display:inline-block}
+.desktop button{display:inline-flex;justify-content:center;align-items:center;background:none;border:0;padding:0;color:inherit;cursor:pointer;white-space:nowrap;gap:.56em;font:inherit;border-radius:.42em;transition:.15s}
+.desktop button:hover,.desktop button:active,.desktop button.dt-on{background:#191a2010}
+.dt-top{height:10%;max-height:4.4em;display:flex;align-items:center;flex-shrink:0;padding:.35em .55em;border-bottom:1px solid var(--dt-line);background:#f4f2ef}
+.dt-top button{width:10%;height:100%;font-size:1em}
+.dt-top button:first-child{width:auto;max-width:47%;padding-left:.4em;gap:.35em;font-size:1.27em;letter-spacing:-.03em}
+.dt-top button:first-child svg{width:1.55em;height:1.55em}
+.dt-top b{font-weight:630;overflow:hidden;text-overflow:ellipsis}
+.dt-top span{flex:1}
+.dt-body{display:flex;flex:1;min-height:0}
+.dt-body nav{width:26%;min-width:5.5em;flex-shrink:0;display:flex;flex-direction:column;gap:.2em;background:#f3f1ed;padding:.72em .39em;overflow-y:auto}
+.dt-body nav button{padding:.73em .25em .73em .57em;justify-content:flex-start;font-weight:500;font-size:.93em}
+.dt-body nav div{flex:1}
+.dt-body .dt-target{font-size:.85em;color:#5f605e;font-weight:450}
+.dt-content{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:1.1em 1em .55em;scrollbar-width:thin}
+.desktop p{margin:.38em 0 .58em;color:inherit;font-size:1em;line-height:1.55}
+.dt-ask{margin-left:auto;background:#e9e7fb;border-radius:.78em .78em .2em .78em;padding:.62em .82em;width:max-content;max-width:96%;margin-bottom:1.12em;white-space:pre-wrap;overflow-wrap:anywhere}
+.dt-assistant{display:flex;gap:.52em;align-items:center;font-size:1.03em}
+.dt-assistant svg{background:#282727;color:#f9f8f7;stroke-width:1.6;border-radius:50%;padding:.27em;width:1.78em;height:1.78em}
+.dt-content .dt-preview{border-radius:.85em;display:flex;width:100%;height:12.2em;background:linear-gradient(133deg,#282d2b,#111413);color:white;text-align:left;flex-direction:column;padding:1em;justify-content:space-between;gap:0;position:relative;align-items:flex-start;overflow:hidden}
+.dt-content .dt-preview:hover{background:#262a28}
+.dt-preview div:first-child{width:100%;display:flex;align-items:center;justify-content:space-between;z-index:1}
+.dt-preview div b{font-weight:500}
+.dt-preview small{font-size:1.1em;letter-spacing:-.02em}
+.dt-preview em{font-size:.74em;color:#dbdedc;font-style:normal;display:flex;align-items:center;gap:.2em;align-self:flex-end}
+.dt-preview em svg{width:1.12em;height:1.12em}
+.dt-bubble{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7.8em;height:7.8em;background:repeating-radial-gradient(circle at center,transparent 0,transparent 1.05em,#ffffff4d 1.07em,#ffffff4d 1.1em);border:1px solid #ffffff4d;border-radius:50%}
+.dt-bubble:before,.dt-bubble:after{content:"";position:absolute;top:50%;left:-14%;width:128%;background:#fff5;height:.06em}
+.dt-bubble:after{transform:rotate(90deg)}
+.dt-bubble i{position:absolute;top:16%;left:36%;width:3.66em;height:3.66em;border-radius:50%;background:radial-gradient(circle at 35% 28%,#dff79f,#9ad955 80%);box-shadow:0 .5em 2em #a8eb6f38;z-index:1}
+.dt-detail{display:flex;gap:.32em;align-items:center;font-size:.83em;color:#575d56;margin-top:.7em}
+.dt-detail svg{color:#448253;stroke-width:2.5}
+.dt-compose{height:8.6%;min-height:3.6em;max-height:4.8em;display:flex;gap:.45em;align-items:stretch;padding:.59em .72em;background:#f7f6f2}
+.dt-compose form,.dt-compose>button{display:flex;align-items:stretch;background:white;border:1px solid #dfddd8;border-radius:.7em;box-shadow:0 1px 2px #02020208}
+.dt-compose form{flex:1;min-width:0}
+.dt-compose button{width:2.5em}
+.dt-compose input{width:0;flex:1;background:none;border:0;font:inherit;padding:.3em .75em;outline:none;color:inherit}
+.dt-dock{background:#191919;height:8.5%;min-height:3.2em;max-height:4.1em;display:flex;align-items:center;justify-content:space-evenly;padding:0 .2em;flex-shrink:0}
+.dt-dock button{color:white;border-radius:.42em;width:8.1%;height:auto;aspect-ratio:1}
+.dt-dock svg{width:74%;height:74%;stroke-width:1.75}
+.dt-full .dt-dock,.dt-full nav,.dt-collapse nav{display:none}
+.dt-full.dt-menu nav{display:flex}
+
