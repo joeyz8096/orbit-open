@@ -14,6 +14,16 @@
 
 网页通过本地模板生成预览，使用模拟的任务、文件和传感器读数。应用保存在当前浏览器，分享首页不会附带草稿。要交流自己的应用，可以导出 `.orbit` 文件，在另一台设备上导入并检查权限。
 
+## 无线桌面伙伴
+
+[**打开 Agent Hub 桌面伙伴 →**](https://joeyz8096.github.io/orbit-open/companion/)　[换背板与旋钮](https://joeyz8096.github.io/orbit-open/companion/#modules)　[宣传海报](https://joeyz8096.github.io/orbit-open/companion/#gallery)　[3D 模型与试装包](https://joeyz8096.github.io/orbit-open/companion/#resources)
+
+[![桌宠、任务副屏与墨水屏](companion/media/cover.jpg)](https://joeyz8096.github.io/orbit-open/companion/)
+
+点「试试提醒」，再点桌宠的眼睛和屏幕上的任务，体验一次示例对话。顶部橙色按键可切换显示模式。背面的无线电源、旋钮和穿带板是设计原型，装配与供电仍待硬件验证。
+
+[模型与打印包校验文件](companion/files/SHA256SUMS.txt)
+
 ## 开发资料
 
 | 下载 | 内容 |

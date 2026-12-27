@@ -312,3 +312,19 @@ footer .inline+.inline{margin-left:0}
 @media(max-width:390px){.global .head-right .pill{padding:0 10px}.head-right .pill>i{display:none}.head-right{gap:4px}.global .brand{font-size:17px}.global .brand svg{width:25px;margin-right:4px}footer .wrap .to-top{font-size:0;gap:0}footer .wrap .to-top span{font-size:17px}}
 @media(max-width:344px){.global .head-right .pill{padding:0 8px;font-size:11px}.global .brand{font-size:16px}.head-right .share-page svg{width:18px}}
 
+
+.hub-pair{display:grid;grid-template-columns:1fr 1.12fr;gap:0;align-items:stretch;background:#efede8;border-radius:var(--radius);overflow:hidden;margin:0 auto clamp(80px,8.5vw,134px)}
+.hub-pair .hub-details{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(32px,5vw,74px)}
+.hub-pair h2{font-size:clamp(32px,3.9vw,58px);line-height:1.15;letter-spacing:-.045em;margin:13px 0 16px}
+.hub-pair .hub-note{font-size:clamp(15px,1.28vw,19px);color:#5c5a56;line-height:1.7;max-width:22em}
+.hub-pair .hub-jump{margin-top:26px}
+.hub-pair img{width:100%;height:100%;aspect-ratio:5/4;max-height:550px;display:block;object-fit:cover;object-position:center}
+.hub-pair .hub-figure{min-width:0;overflow:hidden}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.hub-pair img{transition:transform .65s ease}.hub-pair:hover img{transform:scale(1.022)}}
+@media(min-width:851px) and (max-width:1060px){.global nav{gap:clamp(17px,2.1vw,24px);left:48%}}
+@media(min-width:701px) and (max-width:850px){.global nav{gap:12px;left:46.5%;font-size:12px}}
+@media(min-width:701px) and (max-width:755px){.global nav{gap:10px}.head-right>.pill{padding-inline:10px}.head-right>.pill i{display:none}}
+@media(max-width:850px){.hub-pair h2{font-size:32px}.hub-pair .hub-details{padding:29px}}
+@media(max-width:700px){.hub-pair{display:flex;flex-direction:column-reverse;margin-bottom:70px}.hub-pair img{height:auto}.hub-pair h2{font-size:clamp(26px,7.5vw,34px);margin:10px 0}.hub-pair h2 br{display:none}.hub-pair .hub-details{padding:26px}.hub-pair .hub-jump{margin-top:19px}.hub-pair .hub-note{font-size:15px}}
+@media(max-width:490px){.hub-pair h2 br{display:inline}.hub-pair h2{line-height:1.16}}
+

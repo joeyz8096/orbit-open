@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN" data-source="demo" data-screen="off">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f4"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+
+<title>Agent Hub · 无线桌面伙伴</title>
+<meta name="description" content="试试会抬眼提醒的桌宠，切换任务副屏与墨水屏预览，再翻到背面换上磁吸电源和旋钮。">
+<link rel="canonical" href="https://joeyz8096.github.io/orbit-open/companion/">
+<link rel="preload" as="image" href="media/Orbit-front.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORBIT Open">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Agent Hub · 无线桌面伙伴">
+<meta property="og:description" content="试试会抬眼提醒的桌宠，切换任务副屏与墨水屏预览，再翻到背面换上磁吸电源和旋钮。">
+<meta property="og:url" content="https://joeyz8096.github.io/orbit-open/companion/">
+<meta property="og:image" content="https://joeyz8096.github.io/orbit-open/companion/media/cover.jpg">
+<meta property="og:image:alt" content="带橙色按键的无线桌面伙伴正在等待下一步">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Hub · 无线桌面伙伴">
+<meta name="twitter:image" content="https://joeyz8096.github.io/orbit-open/companion/media/cover.jpg">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="desk.css"><script defer src="app.js"></script><script defer src="assembly.js"></script></head>
+<body>
+<header class="nav wrap"><a href="#desk" class="brand">Agent Hub<i></i></a>
+<nav aria-label="页面导航"><a href="#desk">桌面体验</a><a href="#modules">换配件</a><a href="#gallery">宣传图</a></nav>
+<div class="desk-tools"><a href="../" class="hub-return" aria-label="回到 ORBIT Open">‹ ORBIT Open</a><button type="button" class="companion-send" aria-label="分享桌面伙伴" id="shareDesk" title="分享桌面伙伴"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2M12 15V2m-4 4 4-4 4 4"/></svg></button><button class="iconbtn" id="expand" aria-label="只看小屏" title="只看小屏"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2H2v4m10-4h4v4M2 12v4h4m10-4v4h-4"/></svg>只看小屏</button></div></header>
+<main>
+<section id="desk" class="hero wrap">
+<div class="studio">
+<div class="stage" id="stage">
+<img class="photo" fetchpriority="high" src="media/Orbit-front.webp" width="2000" height="1600" alt="暖白小屏横放在双脚底座上，顶部有一颗橙色按键">
+<button id="button" aria-label="按橙键切换显示" title="换个显示方式"></button>
+<div id="panel" data-mode="pet" data-look="running">
+<button id="face" aria-label="点眼睛查看任务进度">
+<svg viewBox="0 0 684 432" preserveAspectRatio="none" role="img" aria-label="桌宠眼睛"><defs>
+ <linearGradient id="pupil" x2="0%" y2="100%"><stop stop-color="var(--lid)"/><stop offset="1" stop-color="var(--eye)"/></linearGradient>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="5.5" height="5.5"><circle cx="2.5" cy="2.5" r="1.26" opacity=".13" fill="#103937"/></pattern>
+ <g id="pip"><rect x="-42" y="-74" width="84" height="148" rx="42" fill="url(#pupil)"/><rect x="-42" y="-74" width="84" height="148" rx="42" fill="url(#grid)"/></g>
+ </defs>
+ <g id="gaze"><g class="blink"><use href="#pip" x="207" y="173" id="eyeA"/><use href="#pip" x="477" y="173" id="eyeB"/></g>
+ <g class="arches" fill="none" stroke="var(--eye)" stroke-width="18" stroke-linecap="round"><path d="M162 179 Q207 112 252 179 M432 179 Q477 112 522 179"/></g>
+ <g class="cheeks" fill="none" stroke="#ff994b" stroke-width="6" stroke-linecap="round"><path d="M116 264l5-14m9 14l5-14m9 14l5-14 M534 264l5-14m9 14l5-14m9 14l5-14"/></g>
+ <path id="mouth" d="M311 218 C321 250 362 250 373 218" fill="none" stroke="var(--eye)" stroke-width="9" stroke-linecap="round"/>
+ </g>
+</svg>
+<span id="expression"><i></i><span id="faceText">正在测试</span><b id="faceCount">3 / 4</b></span></button>
+<button id="monitor" hidden aria-label="打开当前任务">
+<span class="topline"><b><i></i> CODEX</b><strong id="state"></strong></span>
+<span class="rowTitle"><b id="taskName"></b><strong id="steps"></strong></span>
+<span id="meter"></span>
+<span class="detail"><span id="activity"></span><span id="nextStep"></span></span>
+<span class="totals"><span><small>对话累计 Token</small><strong id="token"></strong></span>
+<span><small id="windowLabel">周期额度剩余</small><strong id="quota"></strong></span></span>
+</button>
+</div>
+</div>
+<span class="pill" id="connection">示例数据</span><span id="modeTag" class="modeTag">桌宠</span>
+</div>
+<div class="copy">
+<div class="eyebrow"><i></i><span id="edition">无线桌面伙伴</span></div>
+<h1 id="headline">你忙你的，<br>我盯着进度。</h1>
+<p id="intro">等你确认时，它会抬起眼睛。点一下看任务进度，再点一下打开示例对话。</p>
+<div class="switch" id="modes" role="group" aria-label="显示模式">
+<button data-mode="pet" aria-pressed="true">桌宠</button><button data-mode="task" aria-pressed="false">任务副屏</button><button data-mode="paper" aria-pressed="false">墨水屏</button></div>
+<div class="actions"><button class="mainbtn demoOnly" id="simulate">试试提醒<span>↗</span></button><a class="textlink" href="#modules">翻到背面 ↓</a></div>
+<div class="tip" id="guide" aria-live="polite">试着点它的眼睛，或按顶部的橙键。</div>
+</div>
+</section>
+<div id="screenbar" hidden><button data-view="pet">桌宠</button><button data-view="task">进度</button><button data-view="paper">墨水</button><button id="exit">退出</button></div>
+<section class="hardware" id="modules"><div class="wrap modulegrid">
+<div class="modulecopy">
+<div class="eyebrow"><i></i>背面设计</div>
+<h2>电源贴左边，<br>右边留给你。</h2>
+<p>主机没有内置电池，四边也没有充电口。背面一边接收无线供电，另一边可以换配件。</p>
+<div class="control"><label>供电</label><div class="choices" id="power"><button data-value="tile" aria-pressed="true">磁吸电源</button><button data-value="puck" aria-pressed="false">桌面圆盘</button><button data-value="off" aria-pressed="false">取下</button></div></div>
+<div class="control"><label>配件</label><div class="choices" id="accessory"><button data-value="dial" aria-pressed="true">旋钮</button><button data-value="strap" aria-pressed="false">穿带板</button><button data-value="off" aria-pressed="false">留空</button></div></div>
+<div class="control"><label>底座</label><div class="choices" id="stand"><button data-value="yes" aria-pressed="true">双脚</button><button data-value="no" aria-pressed="false">取下</button></div></div>
+<p id="configNote" aria-live="polite">左边是可拆的无线电源，右边的旋钮用来切换任务。</p>
+</div>
+<div class="model" id="model">
+<div id="viewport" aria-label="模型视图，拖动旋转。也可以使用下方按钮切换视角。" tabindex="0"><img id="still" width="2000" height="1600" loading="lazy" src="media/Orbit-rear.webp" alt="屏幕背面的无线供电模块与控制旋钮"><div id="world" hidden></div></div>
+<div id="modelNote" class="pill">背面 · 可旋转</div>
+<div class="orbitControls"><button id="explode" aria-pressed="false">拆开看</button><button id="flip">看正面</button><button id="reset">复位</button></div>
+</div>
+</div></section>
+<section class="wrap gallery" id="gallery">
+<div class="galleryhead"><div><div class="eyebrow"><i></i>宣传图</div><h2>放在电脑旁。</h2></div><p>正面看任务，背面换配件。<br>点开图片可查看高清原图。</p></div>
+<div class="posters">
+<a href="media/Agent-Hub-Desk-Poster.png" target="_blank" rel="noopener"><img alt="你忙你的，我盯着进度。桌宠宣传图" loading="lazy" width="1122" height="1402" src="media/Agent-Hub-Desk-Poster.webp"></a>
+<a href="media/Agent-Hub-Rear-Poster.png" target="_blank" rel="noopener"><img alt="背面一贴，就能供电。无线模块宣传图" loading="lazy" width="1122" height="1402" src="media/Agent-Hub-Rear-Poster.webp"></a>
+</div>
+<div class="stills">
+<a href="media/Monitor.png" target="_blank" rel="noopener"><img alt="彩色任务屏" loading="lazy" src="media/Monitor.webp" width="2000" height="1600"><b>任务副屏 ↗</b></a>
+<a href="media/Paper.png" target="_blank" rel="noopener"><img alt="黑白墨水屏效果" loading="lazy" src="media/Paper.webp" width="2000" height="1600"><b>墨水屏概念 ↗</b></a>
+<a href="media/Orbit-explode.png" target="_blank" rel="noopener"><img alt="无线背板与旋钮分离" loading="lazy" src="media/Orbit-explode.webp" width="2000" height="1600"><b>模块拆分 ↗</b></a>
+</div>
+</section>
+<section id="resources" class="wrap files">
+<h2>把模型带走。</h2>
+<div class="filelist"><div><b>彩色 3D 模型</b><a href="files/Orbit.usdz" rel="ar">苹果预览 ↗</a><a href="files/Orbit.glb" download>GLB ↓</a></div>
+<div><b>主机与两块背板</b><a href="files/Companion.step" download>总装 STEP ↓</a></div>
+<div><b>3D 打印试装包</b><a href="files/Print.zip" download>STL、STEP 与 DXF ↓</a></div></div>
+<p>主机外形 117 × 70 × 8.5 毫米，不含按键、背板和底座。先打印 Fit 文件夹里的 00 小试片核对孔径。无线供电、旋钮和墨水屏是设计设想，未做硬件实测。</p>
+</section></main>
+<footer class="wrap"><a href="#desk" class="brand">Agent Hub<i></i></a><span>桌面版 · 外观与交互原型</span><a href="../">返回 ORBIT Open</a><a href="#desk">回到顶部 ↑</a></footer>
+<dialog id="conversation"><div class="modalHead"><span>Codex · 对话演示</span><button aria-label="关闭" id="dismiss">×</button></div>
+<h3 id="dialogTitle">登录页回归测试</h3><p id="dialogText"></p><button id="continue" class="mainbtn">继续检查</button></dialog>
+<div id="toast" role="status" hidden></div>
+<dialog id="sendDesk" aria-labelledby="sendTitle">
+ <div class="send-heading"><h3 id="sendTitle">分享桌面伙伴</h3><button id="closeDesk" type="button" aria-label="关闭分享">×</button></div>
+ <a class="qr-link" title="保存二维码" href="media/companion-qr.png" download="Agent-Hub.png"><img src="media/companion-qr.png" alt="无线桌面伙伴体验网址二维码" width="207" height="207" loading="lazy"></a>
+ <p>扫码体验，或点击保存二维码。<br>公开页仅展示示例任务。</p>
+ <a class="desk-address" href="https://joeyz8096.github.io/orbit-open/companion/" target="_blank" rel="noopener noreferrer">https://joeyz8096.github.io/<wbr><span class="desk-slug">orbit-open/companion/</span></a>
+ <div class="send-choices"><button type="button" id="copyDesk">复制链接</button><button type="button" id="systemShare" hidden>更多分享</button></div>
+ <p role="status" class="send-outcome"></p>
+ <div class="send-public"><a href="https://joeyz8096.github.io/orbit-open/" target="_blank" rel="noopener noreferrer">ORBIT Open ↗</a><a href="https://github.com/joeyz8096/orbit-open" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</dialog>
+
+</body></html>
