@@ -13,23 +13,6 @@ modal.onclose=()=>{$('#modal-body').innerHTML='';modal.className='';};
 modal.onclick=e=>{if(e.target!==modal)return;const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss();};
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',String($('#nav').classList.toggle('open')));
 $$('#nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');});
-const pics=[['hero','背面 · 磁吸安装'],['flat','正视图 · 独立触屏'],['side','侧视图 · USB-C 供电']];
-let angle=0,picTimer;
-const visual=$('#hero-img');
-function picture(index){
- angle=(index+pics.length)%pics.length;
- $$('#angles button').forEach((e,i)=>{e.classList.toggle('active',i===angle);e.setAttribute('aria-pressed',String(i===angle));});
- $('#hero-tag').textContent=pics[angle][1];
- visual.classList.add('fade');clearTimeout(picTimer);
- picTimer=setTimeout(()=>{visual.src='assets/'+pics[angle][0]+'.webp';visual.alt=pics[angle][1];visual.decode().catch(()=>{}).finally(()=>visual.classList.remove('fade'));},170);
-}
-$('#angles').innerHTML=pics.map((x,i)=>'<button data-angle="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+x[1]+'" class="'+(!i?'active':'')+'"></button>').join('');
-$$('[data-angle]').forEach(b=>b.onclick=()=>picture(+b.dataset.angle));
-$('#prev-pic').onclick=()=>picture(angle-1);$('#next-pic').onclick=()=>picture(angle+1);
-let startx;
-$('#hero-visual').addEventListener('touchstart',e=>startx=e.touches[0].clientX,{passive:true});
-$('#hero-visual').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startx;if(Math.abs(dx)>60)picture(angle+(dx<0?1:-1));},{passive:true});
-$('#hero-enlarge').onclick=()=>dialog(pics[angle][1]+' · 概念渲染','<img src="assets/'+pics[angle][0]+'.webp" alt="产品细节">','m-photo');
 let app,player,current='create',ai=null,theme='paper',key='preset',loadKind='app',cancel;
 const store=OrbitStorage(()=>{if(current==='shelf')shelf();},msg=>toast(msg));
 const lib=OrbitLibrary(store);
@@ -133,6 +116,16 @@ function mode(name){
 }
 $$('#modes button').forEach(b=>b.onclick=()=>mode(b.dataset.mode));
 $('#side-key').onclick=()=>player.key(key);
+function applyMetadata(){
+ const name=$('#appname'),revision=$('#revision');
+ try{pick({...app,name:name.value.trim(),version:revision.valueAsNumber});}
+ catch(e){
+   name.value=app.name;revision.value=app.version;
+   note(e.message,true);
+ }
+}
+$('#appname').onchange=applyMetadata;
+$('#revision').onchange=applyMetadata;
 $('#edit-rules').onclick=()=>{
  dialog('触发规则','<div id="rules"></div>');
  OrbitRules($('#rules'),app,p=>{pick(p);dismiss();note('已更新预览。安装或导出，即可保存。');showResult();});
@@ -327,6 +320,6 @@ function pins(){
  $('#pinstatus').textContent=problems.join(' ')||('推荐固件 · '+profile+'。'+(outputs?'D3 已分配给调光。':screen?'墨水屏占用 6 个直连引脚。':'')+'已检查引脚与地址，接线和供电需实测。');
 }
 $$('#accessories button').forEach((b,i)=>b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);pins();});pins();
-OrbitViewer(toast);
-$('#start-3d').addEventListener('click',()=>$('#load3d')?.click());
+OrbitViewer();
+
 })();

@@ -8,47 +8,64 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <title>ORBIT Open · 磁吸背屏</title>
-<meta name="description" content="转动 3D 模型，看看磁吸背屏怎么装。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
+<meta name="description" content="直接拖动银色三摄手机，看看背屏怎样装上、取下和拆开。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
 <link rel="canonical" href="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="ORBIT Open">
 <meta property="og:title" content="ORBIT Open · 磁吸背屏">
-<meta property="og:description" content="转动 3D 模型，看看磁吸背屏怎么装。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
+<meta property="og:description" content="直接拖动银色三摄手机，看看背屏怎样装上、取下和拆开。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
 <meta property="og:url" content="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ORBIT Open 暖白磁吸背屏与桌面伙伴">
+<meta property="og:image:alt" content="银色 iPhone 18 Pro Max 与 ORBIT Open 磁吸背屏概念图">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ORBIT Open · 磁吸背屏">
-<meta name="twitter:description" content="转动 3D 模型，看看磁吸背屏怎么装。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
+<meta name="twitter:description" content="直接拖动银色三摄手机，看看背屏怎样装上、取下和拆开。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
 <meta name="twitter:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <link rel="preload" as="image" href="assets/hero.webp">
+<link rel="preload" as="script" href="assets/three.min.js">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="runtime.css"><link rel="stylesheet" href="rules.css">
 </head>
 <body>
 <header class="global"><div class="wrap">
   <a class="brand" href="#home" aria-label="ORBIT Open 首页"><i data-icon="orbit"></i><span>ORBIT <b>Open</b></span></a>
-  <nav id="nav"><a href="#home">概览</a><a href="#gallery">应用</a><a href="#design">外观</a><a href="companion/" class="companion-nav">桌面伙伴</a><a href="#dev">开发者</a></nav>
+  <nav id="nav"><a href="#home">概览</a><a href="#gallery">应用</a><a href="#design">规格</a><a href="companion/" class="companion-nav">桌面伙伴</a><a href="#dev">开发者</a></nav>
   <div class="head-right"><button type="button" class="share-page" aria-label="分享网页" data-share title="分享网页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2M12 15V2m-4 4 4-4 4 4"/></svg></button><button class="pill dark" data-studio="focus" aria-label="打开工作台">工作台 <i data-icon="out"></i></button><button class="hamburger square" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><i data-icon="menu"></i></button></div>
 </div></header>
 <main id="home">
 <section class="intro" aria-label="ORBIT Open 磁吸背屏">
   <div class="wrap hero">
     <div class="hero-copy">
-      <div class="overline"><span></span>磁吸背屏 · 概念预览</div>
-      <h1><span class="hero-line">手机背面，<br><em>多一块屏。</em></span><span class="hero-name">ORBIT <b>Open</b></span></h1>
-      <p><span class="wide-intro">看任务进度、录下灵感，也能自己做应用。</span><span class="mobile-intro">把常用的小工具装在手机背面。</span></p>
-      <div class="hero-actions"><a href="#design" id="start-3d" class="pill dark"><i data-icon="cube"></i>查看 3D 外观</a></div>
+      <h1>ORBIT <span>Open</span></h1>
+      <p>把常用的小工具装在手机背面。</p>
     </div>
-    <div class="hero-visual" id="hero-visual">
-      <button id="hero-enlarge" aria-label="放大查看产品"><img id="hero-img" width="1700" height="1780" fetchpriority="high" alt="暖白色 ORBIT 背屏磁吸在 iPhone Air 上，屏幕中是 Codex 创建的桌面伙伴" src="assets/hero.webp"></button>
+    <div id="viewer" class="viewer" role="group" aria-label="银色手机与磁吸背屏 3D 概念模型">
+      <div id="canvas-box">
+        <img id="hero-img" src="assets/hero.webp" width="1700" height="1780" fetchpriority="high" alt="银色三摄手机，背面装有象牙白 ORBIT 小屏">
+      </div>
+      <div class="tools">
+        <button class="round" hidden data-cam="reset" aria-label="复位视角" title="复位视角"><i data-icon="reset"></i></button>
+        <button class="round" data-cam="settings" aria-label="显示设置" title="显示设置" aria-controls="model-settings" aria-expanded="false"><i data-icon="sliders"></i></button>
+        <button class="round" data-cam="full" aria-label="全屏查看" title="全屏查看"><i data-icon="full"></i></button>
+      </div>
+      <div id="model-settings" hidden>
+        <div class="zoom-tools"><span>缩放</span><button class="round" aria-label="缩小" data-cam="out"><i data-icon="minus"></i></button><button class="round" aria-label="放大" data-cam="in"><i data-icon="plus"></i></button></div>
+        <label>显示短线<input id="wire" type="checkbox" checked></label>
+        <label>点亮背屏<input id="glass" type="checkbox" checked></label>
+      </div>
+      <div class="model-bar">
+        <div id="view-tags" role="group" aria-label="选择展示方式">
+          <button data-view="mount" aria-pressed="true">磁吸</button>
+          <button data-view="single" aria-pressed="false">单机</button>
+          <button data-view="parts" aria-pressed="false">拆解</button>
+        </div>
+        <span id="view-hint" aria-live="polite"><i data-icon="spin"></i><span>正在加载 3D 模型</span></span>
+      </div>
     </div>
-    <div class="hero-caption"><span class="measure" aria-live="polite" id="hero-tag">背面 · 磁吸安装</span><div class="dots" id="angles"></div><div class="arrows"><button aria-label="上一个视角" class="round" id="prev-pic"><i data-icon="left"></i></button><button aria-label="下一个视角" class="round" id="next-pic"><i data-icon="right"></i></button></div></div>
-    <a href="#gallery" class="scroll"><i data-icon="down"></i> 看看还能做什么</a>
   </div>
 </section>
 <section id="gallery" class="wrap block">
@@ -58,7 +75,7 @@
   <button class="inline" aria-controls="templates" id="all-apps">查看全部应用 <i data-icon="down"></i></button>
 </section>
 <section class="wrap block" id="studio">
-  <div class="section-head"><div><div class="eyebrow">工作台</div><h2>自定义应用</h2></div><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
+  <div class="section-head"><h2>工作台</h2><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
   <div class="desk-pane">
     <div class="draft">
       <div class="tabs" id="modes" aria-label="工作台视图">
@@ -99,22 +116,14 @@
 </section>
 <section id="design" class="block light">
   <div class="wrap">
-    <div class="section-head"><h2>3D 外观</h2><button id="model-download" class="text-link">模型和纸样 <i data-icon="download"></i></button></div>
-    <div class="viewer" id="viewer">
-      <div class="v-left"><div id="view-tags" class="tabs"><button data-view="mount" class="active">背贴</button><button data-view="single">单机</button><button data-view="parts">拆解</button></div>
-        <div id="view-copy"><b>iPhone Air 磁吸背屏</b><p>底边与手机齐平，短接头伸出约 7.7 mm。</p></div>
-        <div class="toggles"><label><input id="wire" type="checkbox" checked>显示短线</label><label><input id="glass" type="checkbox" checked>点亮屏幕</label></div>
-      </div>
-      <div id="canvas-box"><img src="assets/hero.webp" alt="背屏结构图" loading="lazy"><button class="pill dark" id="load3d"><i data-icon="spin"></i>旋转查看</button></div>
-      <div class="tools"><button class="round" aria-label="放大" data-cam="in"><i data-icon="plus"></i></button><button class="round" aria-label="缩小" data-cam="out"><i data-icon="minus"></i></button><button class="round" aria-label="复位" data-cam="reset"><i data-icon="reset"></i></button><button class="round" aria-label="全屏" data-cam="full"><i data-icon="full"></i></button></div>
-    </div>
+    <div class="section-head"><h2>背屏规格</h2><button id="model-download" class="text-link">iPhone Air 版模型与纸样 <i data-icon="download"></i></button></div>
     <div class="specs">
       <div><b>70 × 117 mm</b><span>外壳尺寸</span></div>
       <div><b>约 4.77 英寸</b><span>触控屏</span></div>
       <div><b>USB-C</b><span>短线供电</span></div>
       <div><b>ARM64</b><span>小米 6 主板方案</span></div>
     </div>
-    <p class="hint">以上为设计尺寸。触屏、主板装配、磁吸和供电还需用实机验证。</p>
+    <p class="hint">首页使用银色 iPhone 18 Pro Max 外观模型，供比例参考。下载包对应 iPhone Air 版。背屏贴合、磁吸和供电尚未实机验证。</p>
   </div>
 </section>
 <section class="wrap work-pair">
@@ -129,7 +138,7 @@
 </section>
 <section class="block dev" id="dev">
   <div class="wrap">
-    <div class="eyebrow">开发工具</div><h2>写个应用，接个配件。</h2>
+    <h2>开发者工具</h2>
     <div class="dev-content">
       <div>
         <div class="devtabs" id="devtabs"><button data-dev="pack" class="active">应用包</button><button data-dev="board">硬件扩展</button><button data-dev="native">原生开发</button><button data-dev="voice">语音配件</button></div>
@@ -138,7 +147,7 @@
       </div>
       <div class="console"><div><span id="filename"></span><button id="copy-dev" aria-label="复制示例"><i data-icon="copy"></i></button></div><pre id="snippet"></pre></div>
     </div>
-    <div class="hardware"><div><h3>加个旋钮，拧一拧就能调光。</h3><p>用蓝牙把小米 6 和独立供电的 ESP32 扩展板连起来，还能接按键、灯和温湿度传感器。选几样试试，看哪些接口能一起用。</p><div id="accessories" class="choices"></div><button class="text-link" id="board-download">下载 5 套固件与接线表 <i data-icon="download"></i></button></div><div class="ports"><div id="pinmap"></div><div id="pinstatus" aria-live="polite"></div></div></div>
+    <div class="hardware"><div><h3>ESP32 扩展板</h3><p>通过蓝牙连接独立供电的扩展板。选几个配件，看看哪些可以一起用。</p><div id="accessories" class="choices"></div><button class="text-link" id="board-download">下载 5 套固件与接线表 <i data-icon="download"></i></button></div><div class="ports"><div id="pinmap"></div><div id="pinstatus" aria-live="polite"></div></div></div>
   </div>
 </section>
 <a class="hub-pair wrap" href="companion/" aria-label="体验 Agent Hub 无线桌面伙伴">
@@ -157,7 +166,7 @@
   <details><summary>不会写代码也能做吗？</summary><p>可以。挑一个模板，在「设计」里换颜色、改按键，或者设置什么时候提醒。也可以在工作台写下想法，让网页帮你挑模板。保存前可以检查应用需要哪些权限。</p></details>
   <details><summary>要先买一块 ESP32 吗？</summary><p>不用。网页和小米 6 都能运行工作台。想接实体旋钮、指示灯或温湿度传感器时，再加扩展板。外接墨水屏断电后会保留画面，收起前记得清屏。</p></details>
   <details><summary>能做一个独立的语音挂件吗？</summary><p>开发包里有 CoreS3 LITE 语音示例，可以试着问“还有几件事等我确认？”需要音频开发板、网络和模型服务，真机通话还没验证。软件静音只会停止应用采集，麦克风仍然通电。</p></details>
-  <details><summary>能直接用 iPhone Air 供电吗？</summary><p>还没验证 iPhone 的 USB-C 接口能否持续为主板供电。现阶段先用小米 6 的原电池或独立电源测试。</p></details>
+  <details><summary>能直接用手机供电吗？</summary><p>还没验证 iPhone 的 USB-C 接口能否持续为主板供电。现阶段先用小米 6 的原电池或独立电源测试。</p></details>
   <details><summary>分享网页，别人能看到我的草稿吗？</summary><p>看不到。分享链接只会打开公开首页，应用保存在当前浏览器里。想把作品发给别人，先检查内容和权限，再导出 .orbit 文件。清除浏览器数据前记得备份。</p></details>
   <details><summary>开发包里有什么？</summary><p>包含应用格式说明、命令行工具、硬件通信协议、示例和文档。第三方组件沿用各自的许可。</p></details>
 </section>

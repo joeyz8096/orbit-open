@@ -1,10 +1,12 @@
 # ORBIT Open
 
-[**在浏览器中体验 ORBIT Open →**](https://joeyz8096.github.io/orbit-open/)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[3D 外观](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
+[**在浏览器中体验 ORBIT Open →**](https://joeyz8096.github.io/orbit-open/)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[背屏规格](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
 
 [![ORBIT Open 磁吸背屏概念图](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
 
-把常用的小工具装在手机背面。旋转 3D 模型看看结构，再试试桌面伙伴、专注钟和录音笔。
+把常用的小工具装在手机背面。拖动首页模型旋转，切到「单机」或「拆解」看看结构。再试试桌面伙伴、专注钟和录音笔。
+
+首页以银色 iPhone 18 Pro Max 为外观参考，镜头、按键与贴合位置为近似设计。模型与纸样下载包对应 iPhone Air 版，不能用来判断新机型是否适配。
 
 手机和电脑都能直接试，无需登录。网页用模拟数据演示，磁吸背屏还在设计中。
 
