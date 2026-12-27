@@ -6,10 +6,16 @@
     return '<button type="button" aria-label="'+esc(title)+'" title="'+esc(title)+'" data-go="'+id+'"'+(color?' style="background:'+color+'"':'')+'>'+icon(img)+label+'</button>';
  }
  function example(){
-    return '<div class="dt-ask">做个水平仪，放平时<br>轻轻振动一下。</div>'+
-      '<div class="dt-assistant">'+icon('cube')+'<b>Codex</b></div><p>水平仪已准备好。倾斜设备，<br>看看气泡的位置变化。</p>'+
-      '<button type="button" data-go="level" class="dt-preview"><div><b>水平仪</b><small>1.2°</small></div><div class="dt-bubble"><i></i></div><em>轻触运行 '+icon('out')+'</em></button>'+
-      '<div class="dt-detail">'+icon('check')+' 加速度计 · 振动反馈</div>';
+    return '<div class="dt-ask">做个小伙伴，<br>陪我等任务完成。</div>'+
+      '<div class="dt-assistant">'+icon('cube')+'<b>Codex</b></div><p>它叫星伴。需要你确认时，<br>它会抬眼看你。</p>'+
+      '<button type="button" data-go="pal" class="dt-preview" aria-label="运行星伴">'+
+      '<div><b>星伴</b>'+icon('out')+'</div>'+
+      '<svg aria-hidden="true" viewBox="0 0 330 161" style="width:100%;height:6.4em;flex:none">'+
+      '<g fill="#90fff7"><rect x="65" y="19" width="40" height="82" rx="20"/><rect x="225" y="19" width="40" height="82" rx="20"/></g>'+
+      '<g fill="none" stroke-linecap="round"><path d="M146 88q19 27 38 0" stroke="#90fff7" stroke-width="7"/>'+
+      '<path d="M50 106l-4 10m16-10-4 10m16-10-4 10m192-10-4 10m16-10-4 10m16-10-4 10" stroke="#ff9251" stroke-width="5"/></g></svg>'+
+      '<em>轻触运行 '+icon('out')+'</em></button>'+
+      '<div class="dt-detail">'+icon('check')+' 任务提醒</div>';
  }
  function shell(content,active='chat',title='Codex',options={}){
    let {full=false,collapsed=false,demo=true,workspace='本机',menu=false}=options;

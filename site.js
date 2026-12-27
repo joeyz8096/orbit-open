@@ -138,17 +138,9 @@ $('#edit-rules').onclick=()=>{
  OrbitRules($('#rules'),app,p=>{pick(p);dismiss();note('已更新预览。安装或导出，即可保存。');showResult();});
 };
 $$('[data-studio]').forEach(b=>b.onclick=()=>{
- if(b.closest('.hero-actions')){
-   pick(O.get(b.dataset.studio),true);
-   showResult();
- }else{
-   mode('create');
-   $('#studio').scrollIntoView();
- }
+ mode('create');
+ $('#studio').scrollIntoView();
 });
-$('#appname').onchange=$('#revision').onchange=()=>{
- try{pick({...app,name:$('#appname').value.trim(),version:Number($('#revision').value)});}catch(e){note(e.message,true);}
-};
 $('#surface').onchange=e=>{theme=e.target.value;player.theme(theme);};
 $('#keyaction').onchange=e=>key=e.target.value;
 $('#save-theme').onclick=()=>saveAs('orbit-theme.json',JSON.stringify({format:'orbit-theme-1',theme,key,color:app.color},null,2)).catch(e=>note(e.message,true));
@@ -213,44 +205,65 @@ function shelf(){
  $$('[data-remove]').forEach(b=>b.onclick=()=>{
    let p=list[b.dataset.remove].current;
    dialog('移除 '+p.name,'<p>当前应用和上一个版本都将从本机预览库中移除。</p><button class="pill dark" id="remove-confirm">移除应用</button>');
-   $('#remove-confirm').onclick=()=>{lib.remove(p.id);if(p.id===app.id)pick(O.get('level'));dismiss();shelf();};
+   $('#remove-confirm').onclick=()=>{lib.remove(p.id);if(p.id===app.id)pick(O.get('focus'));dismiss();shelf();};
  });
 }
-pick(O.get('level'));mode('create');
+pick(O.get('focus'));mode('create');
 
 
-const catalog=[['精选',[]],['生活',['level','focus','light','pressure','place','counter','tag']],['创作',['memo','friend','photo','pal']],['工作',['flow','deck','code','mac']],['扩展板',['dial','climate','beacon','switch']]];
-const featured=['level','focus','dial'];
+const catalog=[
+ ['精选',['pal','focus','memo','flow','dial','climate']],
+ ['生活',['focus','light','counter','tag','place','pressure','level']],
+ ['创作',['memo','friend','photo','pal']],
+ ['工作',['flow','deck','code','mac']],
+ ['扩展板',['dial','climate','beacon','switch']]
+];
+const galleryTitles={pal:'星伴',flow:'任务提醒',friend:'语音助手',tag:'NFC 计数',deck:'快捷操作',place:'我的坐标',beacon:'提醒灯',memo:'录音笔',code:'终端',photo:'拍照提问'};
 const captions={
- level:'挂画时，放平了就震一下。',focus:'按一下侧键，开始或暂停计时。',dial:'拧动旋钮，调一调灯光亮度。',
- friend:'问问还有几件事等你确认。',pal:'任务变了，它的表情也会变。',deck:'项目、文件和终端，一点就开。',
- climate:'看温湿度，太热时亮灯提醒。',beacon:'有事等你确认，旋钮就亮起来。',place:'打开看坐标，退出就停止定位。',
- code:'打开终端，接着写代码。',pressure:'看看现在的气压有多高。',tag:'碰一下记一次，只计次数。',switch:'给两个设备各安排一个开关。'
+ pal:'让小伙伴陪你等任务完成',focus:'留 25 分钟，专心做一件事',memo:'边录音，边标记重点',flow:'有事等你确认时，轻轻震一下',
+ dial:'转动旋钮，调节灯光亮度',climate:'看温湿度，太热时亮灯提醒',mac:'连回 Mac，查看电脑桌面',friend:'问问还有哪些事等你确认',
+ deck:'一键打开项目、文件和终端',beacon:'需要确认时，旋钮就会亮起',place:'打开看坐标，退出就停止定位',
+ code:'接着写代码，查看运行结果',pressure:'查看当前气压',tag:'碰一下记一次，不保存卡号',switch:'分别控制两个开关',
+ photo:'拍张照片，问问眼前的东西',counter:'每按一下，记一次',light:'光线太暗时提醒你',level:'放平时轻轻震一下'
 };
+const galleryArt={
+ pal:'<rect x="10" y="11" width="4.7" height="10.5" rx="2.35"/><rect x="25.3" y="11" width="4.7" height="10.5" rx="2.35"/><path d="M17 23q3 4 6 0" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+ memo:'<path d="M6 18v4m4-9v14m4-18v22m4-16v10m4-14v18m4-22v26m4-18v10m4-7v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ focus:'<g stroke="currentColor" fill="none"><circle cx="20" cy="21.5" r="11.5" stroke-width="2.2"/><path d="M17 6h6M20 22l6-6" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="20" cy="22" r="1.8"/>',
+ dial:'<circle cx="20" cy="20" r="14.6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="1 3.18"/><circle cx="20" cy="20" r="11"/><path d="M24 16l2-2" stroke="#685235" stroke-width="2.5" stroke-linecap="round"/>',
+ climate:'<circle cx="25" cy="14" r="7" fill="#ffe075"/><path d="M12 29a6 6 0 0 1-.5-12 9 9 0 0 1 17 2 5 5 0 0 1-.5 10z"/>',
+ flow:'<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 13 3 3 6-7m-9 16 3 3 6-7m5-8h11M21 25h11"/></g>'
+};
+function appBadge(p){
+ const mark=galleryArt[p.id];
+ return mark?'<svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">'+mark+'</svg>':icon(appIcon(p),25,1.75);
+}
 let category=0,all=false;
 function gallery(){
- const featuredOnly=!category&&!all;
- $('#templates').classList.toggle('featured',featuredOnly);
+ const expanded=category===0&&all;
  $$('#categories button').forEach((e,i)=>{
    e.classList.toggle('active',i===category);
    e.setAttribute('aria-pressed',String(i===category));
-   if(!i)e.textContent=all?'全部':'精选';
+   if(!i)e.textContent=expanded?'全部':'精选';
  });
- const list=category?catalog[category][1].map(O.get):all?O.templates:featured.map(O.get);
- $('#all-apps').hidden=category>0;
- $('#all-apps').innerHTML=all?'只看精选 '+icon('minus'):'查看全部 '+O.templates.length+' 个应用 '+icon('down');
- $('#templates').innerHTML=list.map(p=>{
-   const visual=({dial:'<div class="visual-dial"></div>',level:'<div class="visual-meter"></div>',focus:'<div class="visual-arc">25:00</div>',memo:'<div class="bars">'+[12,33,48,26,16,51,92,62,38,23,45,22,14].map(h=>'<i style="--height:'+h+'px"></i>').join('')+'</div>',pal:'<div class="eyes"><i></i><i></i></div>'})[p.id]||icon(appIcon(p),73,1.25);
-   return '<button class="example" data-template="'+p.id+'"><div class="example-visual" aria-hidden="true" style="--tint:'+p.color+'">'+visual+'</div><div><b>'+esc(p.name)+'</b><span class="round">'+icon('out',18)+'</span><small>'+esc(captions[p.id]||p.summary)+'</small></div></button>';
- }).join('');
+ const list=expanded?catalog.flatMap(([_,ids],i)=>i?ids.map(O.get):[]):catalog[category][1].map(O.get);
+ const more=$('#all-apps');
+ more.hidden=category>0;
+ more.setAttribute('aria-expanded',String(expanded));
+ more.innerHTML=expanded?'收起 '+icon('minus'):'全部 '+O.templates.length+' 款应用 '+icon('down');
+ $('#templates').innerHTML=list.map(p=>
+   '<button class="example" data-template="'+p.id+'"><span class="app-badge" aria-hidden="true">'+appBadge(p)+'</span>'+
+   '<span class="app-label"><b>'+esc(galleryTitles[p.id]||p.name)+'</b><small>'+esc(captions[p.id]||p.summary)+'</small></span>'+
+   '<span class="app-enter" aria-hidden="true">'+icon('right',18,1.9)+'</span></button>'
+ ).join('');
  $$('#templates button').forEach(b=>b.onclick=()=>{pick(O.get(b.dataset.template),true);showResult();});
 }
 $('#categories').innerHTML=catalog.map(c=>'<button>'+c[0]+'</button>').join('');
-$$('#categories button').forEach((b,i)=>b.onclick=()=>{category=i;gallery();});
+$$('#categories button').forEach((b,i)=>b.onclick=()=>{category=i;all=false;gallery();});
 $('#all-apps').onclick=()=>{all=!all;gallery();if(!all)$('#gallery').scrollIntoView();};gallery();
 const dev={
  voice:['“还有几件事等我确认？”用 CoreS3 LITE 试做语音挂件。先在电脑上预览四项任务数量，再接入实验版实时语音。','CoreS3 LITE  /  示例','python3 sdk/live_counts.py --demo --preview\n\nAH1 D 2 0 1 0\n\n运行中 2    待审批 0\n待输入 1    异常 0'],
- pack:['以水平仪为例，你可以自己设定倾斜几度时提醒。用这组命令创建、检查、打包和预览应用。','Terminal','./sdk/orbit create "做个水平仪"\n./sdk/orbit check level.json\n./sdk/orbit pack level.json\n./sdk/orbit preview level.orbit'],
+ pack:['从一个 25 分钟的专注钟开始。用这组命令创建、检查、打包和预览应用。','Terminal','./sdk/orbit create "专注 25 分钟"\n./sdk/orbit check focus.json\n./sdk/orbit pack focus.json\n./sdk/orbit preview focus.orbit'],
  board:['比如，倾斜角度小于或等于 1.5° 时，震一下并亮绿灯。用蓝牙连接 XIAO ESP32-S3，手机的 USB-C 口就能留给电源。','level.orbit  /  rules','{\n  "on": "motion", "edge": true,\n  "if": ["tilt", "<=", 1.5],\n  "do": [["buzz", 55], ["led", "green"]]\n}'],
  native:['想在自己的 Android 应用里调用背屏？从装箱计数器示例开始，用 AIDL 查询设备支持的功能，再把草稿发到背屏预览。','IOrbit.aidl','interface IOrbit {\n  String capabilities();\n  String snapshot();\n  boolean preview(String orbitJson);\n}']};
 function devMode(k){let [p,f,c]=dev[k];$('#devdesc').textContent=p;$('#filename').textContent=f;$('#snippet').textContent=c;$$('[data-dev]').forEach(b=>b.classList.toggle('active',b.dataset.dev===k));}
@@ -262,9 +275,9 @@ function asset(name){
 $('#board-download').onclick=()=>asset('ORBIT-Firmware.zip');
 $('#model-download').onclick=()=>asset('ORBIT-Design.zip');$('#sdk').onclick=()=>asset('ORBIT-SDK.zip');
 $('#dev-help').onclick=()=>{
- dialog('开始开发','<p>下载并解压 SDK。安装 Node.js 22 或更高版本，在解压目录用终端运行示例。用 Ctrl + C 结束预览。</p><p>开发包包含 19 个应用、协议与命令行。需要真机的示例请先看对应硬件和权限说明。仅安装你信任的来源。</p><div class="dialog-links"><button id="get-doc">下载开发套件 '+icon('download')+'</button><button id="try-src">编辑水平仪源码 '+icon('out')+'</button></div>');
+ dialog('开始开发','<p>下载并解压 SDK。安装 Node.js 22 或更高版本，在解压目录用终端运行示例。用 Ctrl + C 结束预览。</p><p>开发包包含 19 个应用、协议与命令行。需要真机的示例请先看对应硬件和权限说明。仅安装你信任的来源。</p><div class="dialog-links"><button id="get-doc">下载开发套件 '+icon('download')+'</button><button id="try-src">编辑专注钟源码 '+icon('out')+'</button></div>');
  $('#get-doc').onclick=()=>{dismiss();asset('ORBIT-SDK.zip');};
- $('#try-src').onclick=()=>{dismiss();pick(O.get('level'),true);mode('source');};
+ $('#try-src').onclick=()=>{dismiss();pick(O.get('focus'),true);mode('source');};
 };
 const publishedURL=document.querySelector('link[rel="canonical"]').href;
 function openShare(){
@@ -315,4 +328,5 @@ function pins(){
 }
 $$('#accessories button').forEach((b,i)=>b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);pins();});pins();
 OrbitViewer(toast);
+$('#start-3d').addEventListener('click',()=>$('#load3d')?.click());
 })();

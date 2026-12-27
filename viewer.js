@@ -1,7 +1,7 @@
 function OrbitViewer(toast){
  'use strict';
  const $=s=>document.querySelector(s),box=$('#canvas-box'),group=$('#viewer');
- const labels={mount:['iPhone Air 磁吸背屏','底边齐平，暖白细纹外壳。柔性短接头额外伸出约 7.7 mm。'],single:['独立小屏','左侧橙键支持自定义。单机形态需接入独立外部电源。'],parts:['逐层查看','从下到上依次是手机、贴合层与磁环、外壳、屏幕。壳内是结构占位，未放入电路与电池。']};
+ const labels={mount:['iPhone Air 磁吸背屏','底边与手机齐平，短接头伸出约 7.7 mm。'],single:['独立小屏','左侧橙键可以自定义。单独使用时需要外接电源。'],parts:['逐层查看','从下到上依次是手机、贴合层与磁环、外壳、屏幕。壳内是结构占位，未放入电路与电池。']};
  let mode='mount',drawing,starting,fail=false,scale=1;
  const wire=$('#wire'),glass=$('#glass');
  function script(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.body.append(s);});}

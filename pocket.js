@@ -60,7 +60,7 @@ function chat(){
  let body=native?'<div class="role">'+esc(target())+' · '+esc(data.project||'工作区')+'</div>':'';
  if(!native&&!data.messages.length)return Desktop.example();
  const messages=data.messages.filter(m=>m.role!=='local');
- if(!messages.length)body+='<h1>想做点什么？</h1>'+hint(scope==='local'?'试试创建一个会在放平时振动的水平仪。':'消息发给 Mac 上的 Codex。')+actions(button('build','创建小应用','main','star'),button('projects','项目','','folder'));
+ if(!messages.length)body+='<h1>想做点什么？</h1>'+hint(scope==='local'?'试试做一个 25 分钟的专注钟。':'消息发给 Mac 上的 Codex。')+actions(button('build','创建小应用','main','star'),button('projects','项目','','folder'));
  for(const m of messages.slice(-35)){
    let jsonApp=null;
    if(m.role==='assistant')try{jsonApp=parseAI(m.text);}catch(e){}
@@ -138,7 +138,7 @@ function back(){
 }
 
 let picked,installMode,openAfterGrant=false,previewToken=0;
-function openBuilder(val='做个水平仪，放平时轻轻振动一下。'){
+function openBuilder(val='专注 25 分钟，时间到了提醒我。'){
  dialog('创建小应用','<textarea id="prompt" aria-label="描述应用" maxlength="500" rows="3">'+esc(val)+'</textarea>'+
  hint(native?'本地模板离线运行。使用 Codex 会把描述和公开规则格式发往模型。':'示例使用离线模板，无需登录。')+
  actions(button('compile','本地创建','main','star'),native?button('ai','用 Codex'):button('choose','选模板')));
@@ -306,7 +306,7 @@ async function sendChat(){
  if(scope==='mac'){pendingTask(text);return;}
  if(!native){
    let p;
-   try{p=O.compile(text);}catch(e){show('试试“专注 5 分钟”或“做个水平仪”。');return;}
+   try{p=O.compile(text);}catch(e){show('试试“专注 5 分钟”或“做个桌宠”。');return;}
    data.messages.push({role:'user',text},{role:'assistant',text:JSON.stringify(p)});draft='';render();return;
  }
  if(!boot.status.logged){openBuilder(text);return;}
@@ -425,7 +425,7 @@ async function go(action){
  case 'build':openBuilder();break;
  case 'compile':proposal(O.compile($('#prompt').value));break;
  case 'ai':await createAI();break;
- case 'level':await startApp(O.get('level'),true);break;
+ case 'pal':await startApp(O.get('pal'),true);break;
  case 'template':proposal(O.get(b));break;
  case 'app':await startApp(lib.all().find(r=>r.current.id===b).current);break;
  case 'response':proposal(parseAI(data.messages[Number(b)].text));break;
