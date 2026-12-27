@@ -709,6 +709,7 @@ body>.ahd-behind{visibility:hidden!important;pointer-events:none!important}
 .hero-copy .eyebrow{font-weight:510;letter-spacing:.03em;color:#736e65;font-size:15px;margin:0 0 18px}
 .hero-copy p{font-size:clamp(15px,1.35vw,20px);line-height:1.65;color:#595859}
 #view-tags{background:#e6e4e0}
+.viewer.static #hero-img{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
 @media(min-width:1010px){
  #desk-demo{--size:min(105vw,calc((var(--height) - 292px)*1.57),1170px);--center:calc(var(--height) * .51)}
  .pet-header{position:static}

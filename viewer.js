@@ -7,8 +7,9 @@ function OrbitViewer(){
  const command=k=>viewer.querySelector('[data-cam="'+k+'"]');
  const hint=s=>$('#view-hint span').textContent=s;
  const modes={mount:'磁吸',single:'单机',parts:'拆解'};
+ const staticViews=['hero','side','flat'];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- let mode='mount',api,failed=false,pointOfReturn;
+ let mode='mount',api,failed=false,pointOfReturn,dragStart;
  function openSettings(open){
    settings.hidden=!open;
    command('settings').setAttribute('aria-expanded',String(open));
@@ -50,6 +51,29 @@ function OrbitViewer(){
    }else api?.reset();
  }
  toggles.onclick=e=>choose(e.target.closest('button')?.dataset.view);
+ function stepStatic(direction){
+   if(!failed)return;
+   const at=Math.max(0,staticViews.indexOf(mode));
+   choose(staticViews[(at+direction+staticViews.length)%staticViews.length]);
+   hint('可左右拖动，也可选择视角');
+ }
+ still.addEventListener('dragstart',e=>e.preventDefault());
+ still.addEventListener('pointerdown',e=>{
+   if(!failed)return;
+   dragStart=e.clientX;
+   still.setPointerCapture?.(e.pointerId);
+ });
+ still.addEventListener('pointerup',e=>{
+   if(!failed||dragStart==null)return;
+   const distance=e.clientX-dragStart;
+   dragStart=null;
+   if(Math.abs(distance)>34)stepStatic(distance<0?1:-1);
+ });
+ still.addEventListener('keydown',e=>{
+   if(!failed||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();
+   stepStatic(e.key==='ArrowRight'?1:-1);
+ });
  function fallback(){
    if(failed)return;
    failed=true;
@@ -58,12 +82,14 @@ function OrbitViewer(){
    box.querySelector('canvas')?.remove();
    openSettings(false);
    command('settings').hidden=command('reset').hidden=true;
+   still.tabIndex=0;
+   still.setAttribute('aria-label','银色手机与磁吸背屏静态预览，可用左右方向键切换视角');
    for(const [i,key] of ['hero','flat','side'].entries()){
      const b=toggles.children[i];
      b.dataset.view=key;b.textContent=modes[key]=['背面','正面','侧面'][i];
    }
    choose('hero');
-   hint('当前浏览器使用静态预览');
+   hint('可左右拖动，也可选择视角');
  }
  // Use the bundled renderer only. A real product render stays visible until the first frame.
  function getEngine(){
