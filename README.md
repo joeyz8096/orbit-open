@@ -1,14 +1,14 @@
-# ORBIT Open
+# Agent Hub
 
-[**在浏览器中体验 ORBIT Open →**](https://joeyz8096.github.io/orbit-open/)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[背屏规格](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
+[**试试横屏桌宠 →**](https://joeyz8096.github.io/orbit-open/)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[背屏规格](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
 
-[![ORBIT Open 磁吸背屏概念图](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
+[![Agent Hub 桌宠和任务进度](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
 
-把常用的小工具装在手机背面。拖动首页模型旋转，切到「单机」或「拆解」看看结构。再试试桌面伙伴、专注钟和录音笔。
+任务跑到哪一步了？点一下桌宠的眼睛就能看进度。按橙色键，换个界面。
 
-首页以银色 iPhone 18 Pro Max 为外观参考，镜头、按键与贴合位置为近似设计。模型与纸样下载包对应 iPhone Air 版，不能用来判断新机型是否适配。
+往下滑，拖动银色手机看看背屏怎么贴合。切到「单机」或「拆解」，还能看清背屏的结构。
 
-手机和电脑都能直接试，无需登录。网页用模拟数据演示，磁吸背屏还在设计中。
+手机和电脑都能试，无需登录。网页使用示例数据，硬件仍在设计中。
 
 ## 试试做一个专注钟
 
@@ -18,7 +18,7 @@
 
 网页通过本地模板生成预览，使用模拟的任务、文件和传感器读数。应用保存在当前浏览器，分享首页不会附带草稿。要交流自己的应用，可以导出 `.orbit` 文件，在另一台设备上导入并检查权限。
 
-## 无线桌面伙伴
+## 桌宠和配件
 
 [**打开 Agent Hub 桌面伙伴 →**](https://joeyz8096.github.io/orbit-open/companion/)　[换背板与旋钮](https://joeyz8096.github.io/orbit-open/companion/#modules)　[宣传海报](https://joeyz8096.github.io/orbit-open/companion/#gallery)　[3D 模型与试装包](https://joeyz8096.github.io/orbit-open/companion/#resources)
 
@@ -37,6 +37,8 @@
 | [外观模型和纸样](https://joeyz8096.github.io/orbit-open/downloads/ORBIT-Design.zip) | GLB、USDZ、STEP、占位模型及 1∶1 打印稿 |
 
 [校验文件](downloads/SHA256SUMS.txt)　·　[Three.js 许可](assets/THREE-LICENSE)
+
+**机型说明**　网页中的银色手机以 iPhone 18 Pro Max 为外观参考，镜头、按键与贴合位置为近似设计。下载的模型和纸样对应 iPhone Air 版，不能用来判断其他机型是否适配。
 
 下载包用于开发验证。上板前请先核对板型、引脚和供电。小屏、磁吸、整机装配和无电池运行仍需实机验证。网页不包含 Android 主程序、Mac 配对程序或在线模型服务。
 

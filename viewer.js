@@ -329,7 +329,7 @@ function OrbitViewer(){
      socket(phone,s*7.6,-81.708,-4.35,1.16,1.16,darkMetal);
      for(let i=0;i<(s>0?6:4);i++)socket(phone,s*(11.3+i*2.52),-81.708,-4.35,1.45,1.45,graphite);
    }
-   // ORBIT Open: independent layers so the exploded view disassembles the actual parts.
+   // Agent Hub: independent layers so the exploded view disassembles the actual parts.
    const y=-23.2;
    const shadow=shade(phone,0,y,.26,69.6,116.9,9.1,2.96,.68,.65);
    slab(pad,paint('#bbb7b0',.26),0,y,.52,68.86,115.96,.82,9,.22,true);
@@ -405,7 +405,7 @@ function OrbitViewer(){
    }
    function help(){
      command('reset').hidden=!dirty;
-     hint(mode==='parts'?'手机 · 磁吸层 · 外壳 · 屏幕':mode==='single'?'ORBIT Open · 暖白色':dirty?'双击复位':'拖动旋转');
+     hint(mode==='parts'?'手机 · 磁吸层 · 外壳 · 屏幕':mode==='single'?'Agent Hub · 暖白色':dirty?'双击复位':'拖动旋转');
    }
    const pointers=new Map();
    function cancel(){cancelAnimationFrame(anim);anim=0;}

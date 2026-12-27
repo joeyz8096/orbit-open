@@ -3,49 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fafafa">
+<meta name="theme-color" content="#504943">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<title>ORBIT Open · 磁吸背屏</title>
-<meta name="description" content="直接拖动银色三摄手机，看看背屏怎样装上、取下和拆开。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
+<title>Agent Hub · 桌宠与磁吸背屏</title>
+<meta name="description" content="点一下桌宠的表情，看看 AI 忙到哪了。再转动银色手机，看看磁吸背屏怎么装，还能动手做自己的小应用。">
 <link rel="canonical" href="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="ORBIT Open">
-<meta property="og:title" content="ORBIT Open · 磁吸背屏">
-<meta property="og:description" content="直接拖动银色三摄手机，看看背屏怎样装上、取下和拆开。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
+<meta property="og:site_name" content="Agent Hub">
+<meta property="og:title" content="Agent Hub · 桌宠与磁吸背屏">
+<meta property="og:description" content="点一下桌宠的表情，看看 AI 忙到哪了。再转动银色手机，看看磁吸背屏怎么装，还能动手做自己的小应用。">
 <meta property="og:url" content="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="银色 iPhone 18 Pro Max 与 ORBIT Open 磁吸背屏概念图">
+<meta property="og:image:alt" content="Agent Hub 横屏桌宠和它的橙色按键">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ORBIT Open · 磁吸背屏">
-<meta name="twitter:description" content="直接拖动银色三摄手机，看看背屏怎样装上、取下和拆开。试用桌面伙伴、专注钟和录音笔，也可以自己改按键和提醒。">
+<meta name="twitter:title" content="Agent Hub · 桌宠与磁吸背屏">
+<meta name="twitter:description" content="点一下桌宠的表情，看看 AI 忙到哪了。再转动银色手机，看看磁吸背屏怎么装，还能动手做自己的小应用。">
 <meta name="twitter:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
-<link rel="preload" as="image" href="assets/hero.webp">
+<link rel="preload" as="image" href="companion/media/Orbit-front.webp">
 <link rel="preload" as="script" href="assets/three.min.js">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="runtime.css"><link rel="stylesheet" href="rules.css">
 </head>
 <body>
-<header class="global"><div class="wrap">
-  <a class="brand" href="#home" aria-label="ORBIT Open 首页"><i data-icon="orbit"></i><span>ORBIT <b>Open</b></span></a>
-  <nav id="nav"><a href="#home">概览</a><a href="#gallery">应用</a><a href="#design">规格</a><a href="companion/" class="companion-nav">桌面伙伴</a><a href="#dev">开发者</a></nav>
+<header class="global on-desk"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Agent Hub 首页"><svg class="word-icon" viewBox="0 0 36 30" aria-hidden="true"><rect x="1" y="3" width="34" height="25" rx="7" fill="currentColor"/><rect x="23" y=".5" width="8" height="2.8" rx="1.4" fill="#ff7f2d"/><g fill="#34332e"><rect x="9" y="10" width="4" height="9" rx="2"/><rect x="23" y="10" width="4" height="9" rx="2"/></g><path d="M15.5 18q2.5 4 5 0" stroke="#34332e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>Agent Hub</span></a>
+  <nav id="nav"><a href="#home">桌宠</a><a href="#appearance">磁吸背屏</a><a href="#gallery">应用</a><a href="companion/#modules" class="companion-nav">桌面配件</a><a href="#dev">开发者</a></nav>
   <div class="head-right"><button type="button" class="share-page" aria-label="分享网页" data-share title="分享网页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2M12 15V2m-4 4 4-4 4 4"/></svg></button><button class="pill dark" data-studio="focus" aria-label="打开工作台">工作台 <i data-icon="out"></i></button><button class="hamburger square" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><i data-icon="menu"></i></button></div>
 </div></header>
 <main id="home">
-<section class="intro" aria-label="ORBIT Open 磁吸背屏">
+<section id="desk-demo" aria-labelledby="desk-title">
+  <div class="pet-header">
+    <h1 id="desk-title">你忙你的，我盯着进度。</h1>
+    <div class="pet-acts">
+      <label class="pet-scenario"><i></i><span>演示</span><select id="pet-scene" aria-label="切换演示场景">
+      <option value="working">正在测试</option><option value="ask">等你确认</option><option value="done">测试通过</option>
+      <option value="follow">多助手值守</option>
+      <option value="xiaoju">小橘子联动</option>
+      <option value="low">额度偏低</option><option value="fail">检查失败</option><option value="idle">空闲待机</option><option value="offline">连接中断</option>
+     </select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+      <button id="pet-hide" aria-pressed="false" title="隐藏内容" aria-label="隐藏内容"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3 21 21"/></svg></button>
+      <button id="pet-full" aria-label="全屏查看桌宠" title="全屏查看桌宠"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></button>
+    </div>
+  </div>
+  <div class="pet-stage">
+    <div class="pet-unit">
+      <img class="pet-shell" width="2000" height="1600" src="companion/media/Orbit-front.webp" fetchpriority="high" alt="米白色的 Agent Hub 横屏桌宠，橙色按键在顶部">
+      <div id="pet-glass" role="region" tabindex="0" aria-label="互动桌宠，轻触表情查看任务"></div>
+      <button id="pet-orange" aria-label="按橙键切换视图" title="切换视图"></button>
+    </div>
+  </div>
+  <div class="pet-controls">
+    <div class="pet-tabs" role="group" aria-label="桌宠视图">
+   <button data-pet="pet" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="4"/><path d="M7 9v3m10-3v3m-7 2q2 2.5 4 0"/></svg>桌宠</button>
+   <button data-pet="task"><svg viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M3 5l1.5 1.5L7 4M3 11l1.5 1.5L7 10M3 18h3"/></svg>进度</button>
+   <button data-pet="usage"><svg viewBox="0 0 24 24"><path d="M4 20v-6m5 6V4m6 16V9m5 11V6" stroke-width="2.6"/></svg>用量</button>
+   <button data-pet="paper"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/></svg>墨水</button>
+    </div>
+    <p id="pet-hint">点表情看进度，按顶部橙键换一屏。</p>
+  </div>
+  <a class="pet-next" href="#appearance">看 3D 背屏 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+</section>
+<dialog id="pet-zoom" aria-label="横屏桌宠">
+  <div class="pet-focus"><div id="pet-clients" role="group" aria-label="切换助手"></div><button aria-label="退出桌宠全屏" id="pet-close">完成</button></div>
+</dialog>
+
+<section class="intro" id="appearance" aria-label="Agent Hub 磁吸背屏">
   <div class="wrap hero">
     <div class="hero-copy">
-      <h1>ORBIT <span>Open</span></h1>
-      <p>把常用的小工具装在手机背面。</p>
+      <div class="eyebrow">磁吸背屏 · 3D 预览</div><h2>手机背面，<br>多一块屏。</h2>
+      <p>看一眼任务进度，随手记下灵感。</p>
     </div>
     <div id="viewer" class="viewer" role="group" aria-label="银色手机与磁吸背屏 3D 概念模型">
       <div id="canvas-box">
-        <img id="hero-img" src="assets/hero.webp" width="1700" height="1780" fetchpriority="high" alt="银色三摄手机，背面装有象牙白 ORBIT 小屏">
+        <img id="hero-img" src="assets/hero.webp" width="1700" height="1780" alt="银色三摄手机，背面装有象牙白 Agent Hub 小屏">
       </div>
       <div class="tools">
         <button class="round" hidden data-cam="reset" aria-label="复位视角" title="复位视角"><i data-icon="reset"></i></button>
@@ -150,18 +186,19 @@
     <div class="hardware"><div><h3>ESP32 扩展板</h3><p>通过蓝牙连接独立供电的扩展板。选几个配件，看看哪些可以一起用。</p><div id="accessories" class="choices"></div><button class="text-link" id="board-download">下载 5 套固件与接线表 <i data-icon="download"></i></button></div><div class="ports"><div id="pinmap"></div><div id="pinstatus" aria-live="polite"></div></div></div>
   </div>
 </section>
-<a class="hub-pair wrap" href="companion/" aria-label="体验 Agent Hub 无线桌面伙伴">
+<a class="hub-pair wrap" href="companion/#modules" aria-label="查看 Agent Hub 桌面配件与模型">
   <div class="hub-details">
-    <div class="eyebrow">Agent Hub · 无线桌面伙伴</div>
-    <h2>你忙你的，<br>我盯着进度。</h2>
-    <p class="hub-note">点一下眼睛，看看 Codex 跑到哪了。<br>有事等你确认，它就抬眼看你。</p>
-    <span class="text-link hub-jump">试试桌面伙伴 <i data-icon="out"></i></span>
+    <div class="eyebrow">桌面配件</div>
+    <h2>翻过来，<br>还有个旋钮。</h2>
+    <p class="hub-note">转一转模型，看看配件怎么装。<br>也可以下载图纸，自己打印外壳。</p>
+    <span class="text-link hub-jump">看配件和图纸 <i data-icon="out"></i></span>
   </div>
-  <div class="hub-figure"><img src="companion/media/Orbit.webp" alt="带橙色按键的桌面伙伴正微笑着显示任务进度" width="2000" height="1600" loading="lazy"></div>
+  <div class="hub-figure"><img src="companion/media/Orbit-rear.webp" alt="桌宠背面装有磁吸电源和旋钮" width="2000" height="1600" loading="lazy"></div>
 </a>
 
 <section class="wrap block faq">
   <h2>常见问题</h2>
+  <details><summary>桌宠能看到我的真实任务吗？</summary><p>网页只用示例数据。点表情看任务，按橙键切换视图。试试「多助手值守」，看看哪个助手在等你确认。「小橘子联动」只演示语音状态，不会打开麦克风。</p></details>
   <details><summary>网页上能试什么？</summary><p>可以试用和修改 19 个应用模板，也能导入、导出应用。网页里的读数都是模拟的。要用真实传感器，需要 Android 测试版。远程控制和蓝牙配件还需要相应的设备和授权。</p></details>
   <details><summary>不会写代码也能做吗？</summary><p>可以。挑一个模板，在「设计」里换颜色、改按键，或者设置什么时候提醒。也可以在工作台写下想法，让网页帮你挑模板。保存前可以检查应用需要哪些权限。</p></details>
   <details><summary>要先买一块 ESP32 吗？</summary><p>不用。网页和小米 6 都能运行工作台。想接实体旋钮、指示灯或温湿度传感器时，再加扩展板。外接墨水屏断电后会保留画面，收起前记得清屏。</p></details>
@@ -171,7 +208,7 @@
   <details><summary>开发包里有什么？</summary><p>包含应用格式说明、命令行工具、硬件通信协议、示例和文档。第三方组件沿用各自的许可。</p></details>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#home"><i data-icon="orbit"></i>ORBIT <b>Open</b></a><div><a class="inline" target="_blank" rel="noopener noreferrer" href="https://github.com/joeyz8096/orbit-open">GitHub</a><button class="inline" data-share>分享网页</button><a class="inline to-top" aria-label="回到顶部" href="#home">回到顶部 <span>↑</span></a></div></div></footer>
+<footer><div class="wrap"><a class="brand" href="#home"><svg class="word-icon" viewBox="0 0 36 30" aria-hidden="true"><rect x="1" y="3" width="34" height="25" rx="7" fill="currentColor"/><rect x="23" y=".5" width="8" height="2.8" rx="1.4" fill="#ff7f2d"/><g fill="#34332e"><rect x="9" y="10" width="4" height="9" rx="2"/><rect x="23" y="10" width="4" height="9" rx="2"/></g><path d="M15.5 18q2.5 4 5 0" stroke="#34332e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>Agent Hub</a><div><a class="inline" target="_blank" rel="noopener noreferrer" href="https://github.com/joeyz8096/orbit-open">GitHub</a><button class="inline" data-share>分享网页</button><a class="inline to-top" aria-label="回到顶部" href="#home">回到顶部 <span>↑</span></a></div></div></footer>
 <dialog id="modal"><div class="modal-head"><b id="dialog-title"></b><button aria-label="关闭" class="round" id="dismiss"><i data-icon="close"></i></button></div><div id="modal-body"></div></dialog>
 <input hidden type="file" id="filein" accept=".orbit,.json,application/json">
 <div id="toast" role="status"></div>

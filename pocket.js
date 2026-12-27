@@ -21,7 +21,7 @@ function rpc(action,data={},device=false){
 const phone=(act,data)=>rpc(act,data,true);
 const tell=(act,data)=>phone(act,data).catch(e=>show(e.message));
 const deskDemo={project:'demo',names:['demo','notes-app'],files:['README.md','app.js'],messages:[],status:{ready:true,logged:false,device:'网页模拟器',battery:79}};
-let samples={demo:{'README.md':'# ORBIT Open\n\n这是可编辑的本地示例。','app.js':'// ORBIT Open\nconst angle = 0;'},'notes-app':{'notes.md':'# 随手记\n\n记下新的想法。'}};
+let samples={demo:{'README.md':'# Agent Hub\n\n这是可编辑的本地示例。','app.js':'// Agent Hub\nconst angle = 0;'},'notes-app':{'notes.md':'# 随手记\n\n记下新的想法。'}};
 let notes={demo:[],'notes-app':[]};
 let data=deskDemo,boot=deskDemo,scope='local',view='chat',last='chat',collapsed=false,full=false,app,vm,active=false,trial=true,theme='paper',accent='',key='preset',draft='',working=false,editor=null,photo='',queuedCreate=null,mac=null,connected=false,remoteActive=false,isRecording=false,cmdHistory=[],backTo='',shared=false;
 const target=()=>scope==='mac'?'Mac':'本机';
@@ -92,7 +92,7 @@ function catalog(){
 }
 function launchpad(){
  let t=new Date().toTimeString().slice(0,5);
- return '<section class="fullpane launchpad"><h1>'+t+'</h1>'+hint(native?'ORBIT Open':'ORBIT Open · 网页示例')+
+ return '<section class="fullpane launchpad"><h1>'+t+'</h1>'+hint(native?'Agent Hub':'Agent Hub · 网页示例')+
  '<div class="appset">'+[['chat','Codex','terminal','#343536'],['projects','项目','matrix','#4a89f5'],['remote','电脑','remote','#516470'],['apps','应用','matrix','#df7421']].map(([k,n,v,c])=>menuApp({view:v,name:n,color:c},k)).join('')+
  lib.all().map(r=>menuApp(r.current,'app:'+r.current.id)).join('')+'</div>'+actions(button('resume','继续上次工作','main'),button('build','新应用','','star'))+'</section>';
 }
@@ -162,7 +162,7 @@ async function startApp(raw,simulation=false){
  const p=O.validate(raw);
  close();stopView();let tok=++previewToken;
  active=true;app=picked=p;backTo=view;
- root.innerHTML='<div id="panel"><div class="appbar"><button data-go="back" aria-label="返回">'+icon('left')+'</button><span>'+(!native||simulation?'模拟预览':'ORBIT Open')+'</span><button data-go="appmenu">操作 '+icon('menu',17)+'</button></div><div id="playbox"></div></div>';
+ root.innerHTML='<div id="panel"><div class="appbar"><button data-go="back" aria-label="返回">'+icon('left')+'</button><span>'+(!native||simulation?'模拟预览':'Agent Hub')+'</span><button data-go="appmenu">操作 '+icon('menu',17)+'</button></div><div id="playbox"></div></div>';
  if(native&&!simulation){
    try{let result=await phone('startApp',{permissions:p.permissions,name:p.name});if(result&&result.missing&&result.missing.length)show('无可用数据 · '+result.missing.join('、'));}
    catch(e){show(e.message);if(tok===previewToken)navigate('apps');return;}
