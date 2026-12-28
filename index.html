@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <title>Agent Hub · 桌宠与磁吸背屏</title>
-<meta name="description" content="点一下桌宠的表情，看看 AI 忙到哪了。再转动银色手机，看看磁吸背屏怎么装，还能动手做自己的小应用。">
+<meta name="description" content="从桌宠到磁吸背屏，试试陪伴、工作、控制、记忆、创造五种模式。看任务进度、给会议录音做标记，或用 ESP32 做一个调光旋钮。">
 <link rel="canonical" href="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Agent Hub">
 <meta property="og:title" content="Agent Hub · 桌宠与磁吸背屏">
-<meta property="og:description" content="点一下桌宠的表情，看看 AI 忙到哪了。再转动银色手机，看看磁吸背屏怎么装，还能动手做自己的小应用。">
+<meta property="og:description" content="从桌宠到磁吸背屏，试试陪伴、工作、控制、记忆、创造五种模式。看任务进度、给会议录音做标记，或用 ESP32 做一个调光旋钮。">
 <meta property="og:url" content="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,16 +23,16 @@
 <meta property="og:image:alt" content="Agent Hub 横屏桌宠和它的橙色按键">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Hub · 桌宠与磁吸背屏">
-<meta name="twitter:description" content="点一下桌宠的表情，看看 AI 忙到哪了。再转动银色手机，看看磁吸背屏怎么装，还能动手做自己的小应用。">
+<meta name="twitter:description" content="从桌宠到磁吸背屏，试试陪伴、工作、控制、记忆、创造五种模式。看任务进度、给会议录音做标记，或用 ESP32 做一个调光旋钮。">
 <meta name="twitter:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <link rel="preload" as="image" href="companion/media/Orbit-front.webp">
-<link rel="stylesheet" href="site.css?v=20261228a">
+<link rel="stylesheet" href="site.css?v=20261228m">
 <link rel="stylesheet" href="runtime.css"><link rel="stylesheet" href="rules.css">
 </head>
 <body>
 <header class="global on-desk"><div class="wrap">
   <a class="brand" href="#home" aria-label="Agent Hub 首页"><svg class="word-icon" viewBox="0 0 36 30" aria-hidden="true"><rect x="1" y="3" width="34" height="25" rx="7" fill="currentColor"/><rect x="23" y=".5" width="8" height="2.8" rx="1.4" fill="#ff7f2d"/><g fill="#34332e"><rect x="9" y="10" width="4" height="9" rx="2"/><rect x="23" y="10" width="4" height="9" rx="2"/></g><path d="M15.5 18q2.5 4 5 0" stroke="#34332e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>Agent Hub</span></a>
-  <nav id="nav"><a href="#home">桌宠</a><a href="#appearance">磁吸背屏</a><a href="#gallery">应用</a><a href="companion/#modules" class="companion-nav">桌面配件</a><a href="#dev">开发者</a></nav>
+  <nav id="nav"><a href="#home">桌宠</a><a href="#appearance">磁吸背屏</a><a href="#gallery">五种模式</a><a href="companion/#modules" class="companion-nav">桌面配件</a><a href="#dev">开发者</a></nav>
   <div class="head-right"><button type="button" class="share-page" aria-label="分享网页" data-share title="分享网页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2M12 15V2m-4 4 4-4 4 4"/></svg></button><button class="pill dark" data-studio="focus" aria-label="打开工作台">工作台 <i data-icon="out"></i></button><button class="hamburger square" id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单"><i data-icon="menu"></i></button></div>
 </div></header>
 <main id="home">
@@ -68,6 +68,7 @@
     <p id="pet-hint">点表情看进度，按顶部橙键换一屏。</p>
   </div>
   <a class="pet-next" href="#appearance">看 3D 背屏 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  <a class="pet-tour" href="#gallery">五种模式 <span aria-hidden="true">↓</span></a>
 </section>
 <dialog id="pet-zoom" aria-label="横屏桌宠">
   <div class="pet-focus"><div id="pet-clients" role="group" aria-label="切换助手"></div><button aria-label="退出桌宠全屏" id="pet-close">完成</button></div>
@@ -77,7 +78,7 @@
   <div class="wrap hero">
     <div class="hero-copy">
       <div class="eyebrow">磁吸背屏 · 3D 预览</div><h2>手机背面，<br>多一块屏。</h2>
-      <p>看一眼任务进度，随手记下灵感。</p>
+      <p>看进度、记灵感，也能当电脑遥控器。</p>
     </div>
     <div id="viewer" class="viewer" role="group" aria-label="银色手机与磁吸背屏 3D 概念模型">
       <div id="canvas-box">
@@ -105,13 +106,29 @@
   </div>
 </section>
 <section id="gallery" class="wrap block">
-  <div class="section-head"><h2>应用</h2><span class="hint">模拟体验</span></div>
-  <div id="categories" class="choices" role="group" aria-label="按用途筛选"></div>
+  <div class="section-head"><h2>五种模式</h2><span class="hint">交互演示</span></div>
+  <div id="categories" class="choices" role="group" aria-label="选择使用模式"></div>
+  <div id="mode-story">
+  <div class="mode-stage">
+    <div class="mode-unit">
+      <img src="companion/media/Orbit-front.webp" alt="" loading="lazy" width="2000" height="1600">
+      <button type="button" id="mode-glass"></button>
+    </div>
+  </div>
+  <div class="mode-copy" aria-live="polite">
+    <div class="mode-name"></div>
+    <h3></h3>
+    <p></p>
+    <button class="mode-action" type="button"></button>
+  </div>
+</div>
+<h3 id="mode-apps">陪伴模式推荐</h3>
+
   <div id="templates"></div>
   <button class="inline" aria-controls="templates" id="all-apps">查看全部应用 <i data-icon="down"></i></button>
 </section>
 <section class="wrap block" id="studio" aria-labelledby="studio-title">
-  <div class="section-head"><h2 id="studio-title" tabindex="-1">工作台</h2><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
+  <div class="section-head"><h2 id="studio-title" tabindex="-1">应用工作台</h2><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
   <div class="desk-pane">
     <div class="draft">
       <div class="tabs" id="modes" aria-label="工作台视图">
@@ -175,6 +192,7 @@
 <section class="block dev" id="dev">
   <div class="wrap">
     <h2>开发者工具</h2>
+    <p class="build-lead">从一个小应用开始，给它加上你想要的按键和传感器。</p>
     <div class="dev-content">
       <div>
         <div class="devtabs" id="devtabs" role="group" aria-label="选择开发示例"><button data-dev="pack" class="active" aria-pressed="true">应用包</button><button data-dev="board" aria-pressed="false">硬件扩展</button><button data-dev="native" aria-pressed="false">原生开发</button><button data-dev="voice" aria-pressed="false">语音配件</button></div>
@@ -213,5 +231,5 @@
 <input hidden type="file" id="filein" accept=".orbit,.json,application/json">
 <div id="toast" role="status"></div>
 <script src="ui.js"></script><script src="orbit.js"></script><script src="library.js"></script><script src="runtime.js"></script>
-<script src="rules.js"></script><script src="viewer.js?v=20261228a"></script><script src="site.js?v=20261228c"></script>
+<script src="rules.js"></script><script src="viewer.js?v=20261228a"></script><script src="site.js?v=20261228m"></script>
 </body></html>

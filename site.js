@@ -206,11 +206,11 @@ pick(O.get('focus'));mode('create');
 
 
 const catalog=[
- ['精选',['pal','focus','memo','flow','dial','climate']],
- ['生活',['focus','light','counter','tag','place','pressure','level']],
- ['创作',['memo','friend','photo','pal']],
- ['工作',['flow','deck','code','mac']],
- ['扩展板',['dial','climate','beacon','switch']]
+ ['陪伴',['pal','focus','climate']],
+ ['工作',['flow','friend','code']],
+ ['控制',['deck','mac','switch']],
+ ['记忆',['memo','photo','tag']],
+ ['创造',['dial','beacon','light']]
 ];
 const galleryTitles={pal:'星伴',flow:'任务提醒',friend:'语音助手',tag:'NFC 计数',deck:'快捷操作',place:'我的坐标',beacon:'提醒灯',memo:'录音笔',code:'终端',photo:'拍照提问'};
 const captions={
@@ -234,15 +234,18 @@ function appBadge(p){
 }
 let category=0,all=false;
 function gallery(){
- const expanded=category===0&&all;
+ const expanded=all;
  $$('#categories button').forEach((e,i)=>{
    e.classList.toggle('active',i===category);
    e.setAttribute('aria-pressed',String(i===category));
-   if(!i)e.textContent=expanded?'全部':'精选';
+   e.setAttribute('aria-label',catalog[i][0]+'模式');
  });
- const list=expanded?catalog.flatMap(([_,ids],i)=>i?ids.map(O.get):[]):catalog[category][1].map(O.get);
+ const featured=catalog[category][1];
+ const list=featured.map(O.get);
+ if(expanded)list.push(...O.templates.filter(p=>!featured.includes(p.id)&&p.id!=='level'),O.get('level'));
  const more=$('#all-apps');
- more.hidden=category>0;
+ const heading=$('#mode-apps');
+ if(heading)heading.textContent=expanded?'全部应用':catalog[category][0]+'模式推荐';
  more.setAttribute('aria-expanded',String(expanded));
  more.innerHTML=expanded?'收起 '+icon('minus'):'全部 '+O.templates.length+' 款应用 '+icon('down');
  $('#templates').innerHTML=list.map(p=>
@@ -254,7 +257,7 @@ function gallery(){
 }
 $('#categories').innerHTML=catalog.map(c=>'<button>'+c[0]+'</button>').join('');
 $$('#categories button').forEach((b,i)=>b.onclick=()=>{category=i;all=false;gallery();});
-$('#all-apps').onclick=()=>{all=!all;gallery();if(!all)$('#gallery').scrollIntoView();};gallery();
+$('#all-apps').onclick=()=>{all=!all;gallery();($('#mode-apps')||$('#gallery')).scrollIntoView({block:'start'});};gallery();
 const dev={
  voice:['“还有几件事等我确认？”用 CoreS3 LITE 试做语音挂件。先在电脑上预览四项任务数量，再接入实验版实时语音。','CoreS3 LITE  /  示例','python3 sdk/live_counts.py --demo --preview\n\nAH1 D 2 0 1 0\n\n运行中 2    待审批 0\n待输入 1    异常 0'],
  pack:['从一个 25 分钟的专注钟开始。用这组命令创建、检查、打包和预览应用。','Terminal','./sdk/orbit create "专注 25 分钟"\n./sdk/orbit check focus.json\n./sdk/orbit pack focus.json\n./sdk/orbit preview focus.orbit'],
@@ -1135,4 +1138,57 @@ global.AgentHubDeck={mount,example,switcher};
       hero.classList.toggle('pet-away',!visible);
     },{threshold:[0,.6]}).observe(hero);
   }else head.classList.remove('on-desk');
+})();
+
+/* Local scenes for the public product tour. */
+;(()=>{
+ const story=document.getElementById('mode-story');
+ if(!story)return;
+ const glass=document.getElementById('mode-glass'), action=story.querySelector('.mode-action');
+ const tabs=Array.from(document.querySelectorAll('#categories button'));
+ const scenes=[
+  ['抬眼就知道','它平时陪你待在桌边。收到新消息，或下一场会议快开始时，它会抬头提醒你。','看看日程','回到桌宠'],
+  ['有事等你拍板','Agent 跑测试时，你可以先忙别的。需要审批时，点开对话看进度，再决定是否继续。','模拟确认','再试一次'],
+  ['一指翻页','用电脑快捷键翻页，或把小屏当触控板移动光标。Phone Use 手机操控仍在规划中。','下一页','上一页'],
+  ['留住刚才那句话','开会时随手标记录音，整理纪要时就能回到那一刻。突然有了灵感，也可以单独记下。','标记重点','取消标记'],
+  ['自己动手，加个旋钮','用 ESP32 接上旋钮，转一转就能调灯光。开源插件和 Linux 开发环境还在规划中。','调亮灯光','调暗灯光']
+ ];
+ let current=0,changed=false;
+ const wave=Array.from({length:43},(_,i)=>'<i style="height:'+Math.round(13+Math.abs(Math.sin(i*1.68)*Math.cos(i*.23))*84)+'%"></i>').join('');
+ function preview(){
+   const b=changed;
+   const screen=[
+    b?'<small>今日日程</small><strong>14:30</strong><span>产品周会 · 还有 5 分钟</span>':
+     '<div class="tour-eyes"><i></i><b></b><i></i></div><span>一条新消息 · 设计稿更新了</span>',
+    '<small>Codex · 登录页测试</small><strong>'+(b?'测试通过':'等你确认')+'</strong><div class="tour-track"><i></i></div><span>'+(b?'4 / 4 项已完成':'3 / 4 · 继续手机登录测试？')+'</span>',
+    '<small>演示文稿</small><div class="tour-slide"><i></i><b></b></div><span>'+(b?'02':'01')+' / 02</span>',
+    '<small>会议录音 · 示例</small><div class="tour-wave">'+wave+'</div><span>'+(b?'已标记 · 01:26':'01:26')+'</span>',
+    '<small>ESP32 · 桌灯</small><div class="tour-dial"><strong>'+(b?'85':'30')+'%</strong></div><span>亮度</span>'
+   ];
+   glass.innerHTML=screen[current];
+   glass.classList.toggle('changed',b);
+   const label=scenes[current][b?3:2];
+   glass.setAttribute('aria-label',glass.textContent+'，'+label);
+   action.innerHTML=label+'<span aria-hidden="true"> ›</span>';
+ }
+ function choose(i){
+   current=i;changed=false;
+   story.dataset.scene=['pet','work','remote','memo','maker'][i];
+   story.querySelector('.mode-name').textContent=tabs[i].textContent+'模式';
+   story.querySelector('h3').textContent=scenes[i][0];
+   story.querySelector('p').textContent=scenes[i][1];
+   preview();
+ }
+ tabs.forEach((tab,i)=>{
+   tab.setAttribute('aria-controls','mode-story templates');
+   tab.addEventListener('click',()=>choose(i));
+   tab.addEventListener('keydown',e=>{
+     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+     e.preventDefault();
+     const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+     next.focus();next.click();
+   });
+ });
+ action.onclick=glass.onclick=()=>{changed=!changed;preview()};
+ choose(0);
 })();

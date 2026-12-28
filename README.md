@@ -1,10 +1,12 @@
 # Agent Hub
 
-[**试试横屏桌宠 →**](https://joeyz8096.github.io/orbit-open/)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[背屏规格](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
+[**试试横屏桌宠 →**](https://joeyz8096.github.io/orbit-open/)　[五种模式](https://joeyz8096.github.io/orbit-open/#gallery)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[背屏规格](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
 
 [![Agent Hub 桌宠和任务进度](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
 
 任务跑到哪一步了？点一下桌宠的眼睛就能看进度。按橙色键，换个界面。
+
+[五种模式](https://joeyz8096.github.io/orbit-open/#gallery) 都能在网页上试用。陪伴模式会提醒你下一场会议，工作模式让你模拟确认任务，控制模式可以翻页，记忆模式能给录音打标记，创造模式则展示 ESP32 旋钮调光。演示使用示例数据。
 
 往下滑，拖动银色手机看看背屏怎么贴合。切到「单机」或「拆解」，还能看清背屏的结构。
 
