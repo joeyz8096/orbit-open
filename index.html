@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <title>Agent Hub · 桌宠与磁吸背屏</title>
-<meta name="description" content="从桌宠到磁吸背屏，试试陪伴、工作、控制、记忆、创造五种模式。看任务进度、给会议录音做标记，或用 ESP32 做一个调光旋钮。">
+<meta name="description" content="在桌边看 Codex 和 Claude 的进度。切换插画桌面，旋转磁吸背屏，再试试录音标记、遥控翻页和 ESP32 旋钮。">
 <link rel="canonical" href="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Agent Hub">
 <meta property="og:title" content="Agent Hub · 桌宠与磁吸背屏">
-<meta property="og:description" content="从桌宠到磁吸背屏，试试陪伴、工作、控制、记忆、创造五种模式。看任务进度、给会议录音做标记，或用 ESP32 做一个调光旋钮。">
+<meta property="og:description" content="在桌边看 Codex 和 Claude 的进度。切换插画桌面，旋转磁吸背屏，再试试录音标记、遥控翻页和 ESP32 旋钮。">
 <meta property="og:url" content="https://joeyz8096.github.io/orbit-open/">
 <meta property="og:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="Agent Hub 横屏桌宠和它的橙色按键">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agent Hub · 桌宠与磁吸背屏">
-<meta name="twitter:description" content="从桌宠到磁吸背屏，试试陪伴、工作、控制、记忆、创造五种模式。看任务进度、给会议录音做标记，或用 ESP32 做一个调光旋钮。">
+<meta name="twitter:description" content="在桌边看 Codex 和 Claude 的进度。切换插画桌面，旋转磁吸背屏，再试试录音标记、遥控翻页和 ESP32 旋钮。">
 <meta name="twitter:image" content="https://joeyz8096.github.io/orbit-open/assets/cover.jpg">
 <link rel="preload" as="image" href="companion/media/Orbit-front.webp">
-<link rel="stylesheet" href="site.css?v=20261228m">
+<link rel="stylesheet" href="site.css?v=20261229n">
 <link rel="stylesheet" href="runtime.css"><link rel="stylesheet" href="rules.css">
 </head>
 <body>
@@ -38,7 +38,9 @@
 <main id="home">
 <section id="desk-demo" aria-labelledby="desk-title">
   <div class="pet-header">
-    <h1 id="desk-title">你忙你的，我盯着进度。</h1>
+    <div class="pet-lead"><h1 id="desk-title">任务进度<span>抬眼就知道</span></h1>
+    <p>让 Codex 跑测试，让 Claude 看代码。<br>谁在忙，谁在等你确认，桌宠都会告诉你。</p>
+    <a href="#wallpapers">切换插画桌面 <span aria-hidden="true">↘</span></a></div>
     <div class="pet-acts">
       <label class="pet-scenario"><i></i><span>演示</span><select id="pet-scene" aria-label="切换演示场景">
       <option value="custom" disabled hidden>自选任务</option>
@@ -68,6 +70,7 @@
     <p id="pet-hint">点表情看进度，按顶部橙键换一屏。</p>
   </div>
   <a class="pet-next" href="#appearance">看 3D 背屏 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  <a class="pet-art-link" href="#wallpapers">插画桌面 ↓</a>
   <a class="pet-tour" href="#gallery">五种模式 <span aria-hidden="true">↓</span></a>
 </section>
 <dialog id="pet-zoom" aria-label="横屏桌宠">
@@ -77,8 +80,8 @@
 <section class="intro" id="appearance" aria-label="Agent Hub 磁吸背屏">
   <div class="wrap hero">
     <div class="hero-copy">
-      <div class="eyebrow">磁吸背屏 · 3D 预览</div><h2>手机背面，<br>多一块屏。</h2>
-      <p>看进度、记灵感，也能当电脑遥控器。</p>
+      <div class="eyebrow">磁吸背屏 · 概念设计</div><h2>翻到背面，<br>进度还在。</h2>
+      <p>拖动模型看侧键和接口，切到拆解视图，看看小屏怎样贴上手机。</p>
     </div>
     <div id="viewer" class="viewer" role="group" aria-label="银色手机与磁吸背屏 3D 概念模型">
       <div id="canvas-box">
@@ -105,6 +108,30 @@
     </div>
   </div>
 </section>
+<section id="wallpapers" aria-labelledby="land-title">
+ <div class="wrap land-wrap">
+  <div class="land-header">
+   <div><p>插画桌面</p><h2 id="land-title">忙时看进度，<br>闲时看风景。</h2></div>
+   <div class="land-switch" role="group" aria-label="切换插画">
+    <button type="button" aria-pressed="true" data-sky="night">蓝夜</button>
+    <button type="button" aria-pressed="false" data-sky="lake">湖畔</button>
+    <button type="button" aria-pressed="false" data-sky="ink">墨燕</button>
+   </div>
+  </div>
+  <div class="land-canvas" data-light="night">
+   <svg id="land-art" viewBox="0 0 1200 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+   <div class="land-clock">
+    <time id="land-time">--:--</time><div id="land-day"></div>
+    <i aria-hidden="true"></i>
+    <button type="button" id="land-job" aria-live="polite">
+     <span><b>Codex · 正在工作</b><small>登录测试 · 3 / 4</small></span>
+     <span aria-hidden="true">→</span>
+    </button>
+   </div>
+  </div>
+  <div class="land-bottom"><span id="land-hint">点一下任务，看看哪一步需要你确认。</span><span>任务演示 · 本地时间</span></div>
+ </div>
+</section>
 <section id="gallery" class="wrap block">
   <div class="section-head"><h2>五种模式</h2><span class="hint">交互演示</span></div>
   <div id="categories" class="choices" role="group" aria-label="选择使用模式"></div>
@@ -127,8 +154,30 @@
   <div id="templates"></div>
   <button class="inline" aria-controls="templates" id="all-apps">查看全部应用 <i data-icon="down"></i></button>
 </section>
+<section class="wrap work-pair" id="phone-demo">
+  <div class="phone-preview">
+ <div class="assignment">
+  <div class="assignment-top"><b>派任务</b><span>示例 · 不会发送</span></div>
+  <h3>帮我检查登录页。</h3>
+  <div aria-live="polite">
+   <div class="peer-row"><i aria-hidden="true">C</i><div><b>Codex</b><p>跑一遍手机登录测试</p></div></div>
+   <div class="peer-row"><i aria-hidden="true">✳</i><div><b>Claude</b><p>检查出错时的提示语</p></div></div>
+   <p id="team-note">两位助手分别处理，结果放在一起看。</p>
+  </div>
+  <button type="button" id="team-advance">模拟派任务</button>
+ </div>
+ <button type="button" id="phone-swap" aria-pressed="false">看侧键细节</button>
+<div class="detail-photo"><img src="assets/detail.webp" loading="lazy" alt="橙色侧键和 Codex 独立桌面细节"></div></div>
+  <section class="feature">
+    <div class="eyebrow">小米 6 · Android 原型</div><h2>一部旧手机，<br>两位助手。</h2>
+    <details open><summary>把任务分给两个助手</summary><p>在「派任务」里，把测试交给 Codex，把代码检查交给 Claude。回到「记录」查看各自的回复和汇总。需要先连接并登录对应服务。</p></details>
+    <details><summary>用一根线连回 Mac</summary><p>小米 6 原型通过 USB 同步 Mac 上的任务状态。把手机横放在桌上，抬眼就能看到进度。蓝牙同步仍在测试。</p></details>
+    <details><summary>录下想法，转成文字</summary><p>录音时按一下侧键，标出重点。中文转写可以离线完成，核对后再让 Codex 总结，或把选中的录音发到已配对的 Mac。</p></details>
+    <button class="text-link" id="try-desk">体验示例桌面 <i data-icon="out"></i></button>
+  </section>
+</section>
 <section class="wrap block" id="studio" aria-labelledby="studio-title">
-  <div class="section-head"><h2 id="studio-title" tabindex="-1">应用工作台</h2><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
+  <div class="section-head"><h2 id="studio-title" tabindex="-1">做一个自己的应用</h2><button type="button" id="open-pocket" class="text-link">打开示例桌面 <i data-icon="out"></i></button></div>
   <div class="desk-pane">
     <div class="draft">
       <div class="tabs" id="modes" aria-label="工作台视图">
@@ -169,25 +218,15 @@
 </section>
 <section id="design" class="block light">
   <div class="wrap">
-    <div class="section-head"><h2>背屏规格</h2><button id="model-download" class="text-link">iPhone Air 版模型与纸样 <i data-icon="download"></i></button></div>
+    <div class="section-head"><h2>背屏设计规格</h2><button id="model-download" class="text-link">iPhone Air 版模型与纸样 <i data-icon="download"></i></button></div>
     <div class="specs">
       <div><b>70 × 117 mm</b><span>外壳尺寸</span></div>
       <div><b>约 4.77 英寸</b><span>触控屏</span></div>
       <div><b>USB-C</b><span>短线供电</span></div>
       <div><b>ARM64</b><span>小米 6 主板方案</span></div>
     </div>
-    <p class="hint">首页使用银色 iPhone 18 Pro Max 外观模型，供比例参考。下载包对应 iPhone Air 版。背屏贴合、磁吸和供电尚未实机验证。</p>
+    <p class="hint">银色手机为概念模型，仅供比例参考。下载包对应 iPhone Air 版。背屏贴合、磁吸和供电尚未实机验证。</p>
   </div>
-</section>
-<section class="wrap work-pair">
-  <div class="detail-photo"><img src="assets/detail.webp" loading="lazy" alt="橙色侧键和 Codex 独立桌面细节"></div>
-  <section class="feature">
-    <div class="eyebrow">Android 测试版</div><h2>离开电脑，<br>也能接着做。</h2>
-    <details open><summary>查看 Codex 改了什么</summary><p>在小米 6 上打开项目，逐行看过代码，再决定要不要保存。使用 Codex 需要联网并登录。</p></details>
-    <details><summary>连回自己的 Mac</summary><p>先在 Mac 上开启配对，用同一局域网或 Tailscale 连接。你可以先看任务进度，需要操作时再授权远程控制。</p></details>
-    <details><summary>录下想法，转成文字</summary><p>录音时按一下侧键，标出重点。中文转写可以离线完成，核对后再让 Codex 总结，或把选中的录音发到已配对的 Mac。</p></details>
-    <button class="text-link" id="try-desk">体验示例桌面 <i data-icon="out"></i></button>
-  </section>
 </section>
 <section class="block dev" id="dev">
   <div class="wrap">
@@ -216,7 +255,7 @@
 
 <section class="wrap block faq">
   <h2>常见问题</h2>
-  <details><summary>桌宠能看到我的真实任务吗？</summary><p>网页只用示例数据。点表情看任务，按橙键切换视图。试试「多助手值守」，看看哪个助手在等你确认。「小橘子联动」只演示语音状态，不会打开麦克风。</p></details>
+  <details><summary>网页和手机上的桌宠有什么区别？</summary><p>网页用示例数据，不读取你的电脑。手机原型和 Mac 配对后，才会显示真实任务。试试「多助手值守」，看看哪个助手在等你确认。「小橘子联动」只演示语音状态，不会打开麦克风。</p></details>
   <details><summary>网页上能试什么？</summary><p>可以试用和修改 19 个应用模板，也能导入、导出应用。网页里的读数都是模拟的。要用真实传感器，需要 Android 测试版。远程控制和蓝牙配件还需要相应的设备和授权。</p></details>
   <details><summary>不会写代码也能做吗？</summary><p>可以。挑一个模板，在「设计」里换颜色、改按键，或者设置什么时候提醒。也可以在工作台写下想法，让网页帮你挑模板。保存前可以检查应用需要哪些权限。</p></details>
   <details><summary>要先买一块 ESP32 吗？</summary><p>不用。网页和小米 6 都能运行工作台。想接实体旋钮、指示灯或温湿度传感器时，再加扩展板。外接墨水屏断电后会保留画面，收起前记得清屏。</p></details>
@@ -231,5 +270,5 @@
 <input hidden type="file" id="filein" accept=".orbit,.json,application/json">
 <div id="toast" role="status"></div>
 <script src="ui.js"></script><script src="orbit.js"></script><script src="library.js"></script><script src="runtime.js"></script>
-<script src="rules.js"></script><script src="viewer.js?v=20261228a"></script><script src="site.js?v=20261228m"></script>
+<script src="rules.js"></script><script src="viewer.js?v=20261228a"></script><script src="site.js?v=20261229n"></script>
 </body></html>

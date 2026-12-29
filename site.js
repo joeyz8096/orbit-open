@@ -1147,11 +1147,11 @@ global.AgentHubDeck={mount,example,switcher};
  const glass=document.getElementById('mode-glass'), action=story.querySelector('.mode-action');
  const tabs=Array.from(document.querySelectorAll('#categories button'));
  const scenes=[
-  ['抬眼就知道','它平时陪你待在桌边。收到新消息，或下一场会议快开始时，它会抬头提醒你。','看看日程','回到桌宠'],
-  ['有事等你拍板','Agent 跑测试时，你可以先忙别的。需要审批时，点开对话看进度，再决定是否继续。','模拟确认','再试一次'],
-  ['一指翻页','用电脑快捷键翻页，或把小屏当触控板移动光标。Phone Use 手机操控仍在规划中。','下一页','上一页'],
-  ['留住刚才那句话','开会时随手标记录音，整理纪要时就能回到那一刻。突然有了灵感，也可以单独记下。','标记重点','取消标记'],
-  ['自己动手，加个旋钮','用 ESP32 接上旋钮，转一转就能调灯光。开源插件和 Linux 开发环境还在规划中。','调亮灯光','调暗灯光']
+  ['下一场会，提前提醒','桌宠平时陪你工作。收到新消息，或离开会还剩五分钟时，小屏会提醒你。','看看日程','回到桌宠'],
+  ['需要你时，再看一眼','Codex 已经跑完前三项测试。最后一项需要你确认，点开看清楚，再决定要不要继续。','模拟确认','再试一次'],
+  ['讲到哪，翻到哪','讲演示文稿时，轻点小屏就能翻页。也可以把它当作电脑的触控板。Phone Use 仍在规划中。','下一页','上一页'],
+  ['给关键那句话做个记号','听到关键决定，按一下侧键。整理会议纪要时，从标记处回听，省去来回拖动录音的时间。','标记重点','取消标记'],
+  ['给台灯装个旋钮','把旋钮接到 ESP32，转动时让台灯跟着变亮。还可以下载 SDK，改成自己的控制方式。','调亮灯光','调暗灯光']
  ];
  let current=0,changed=false;
  const wave=Array.from({length:43},(_,i)=>'<i style="height:'+Math.round(13+Math.abs(Math.sin(i*1.68)*Math.cos(i*.23))*84)+'%"></i>').join('');
@@ -1191,4 +1191,94 @@ global.AgentHubDeck={mount,example,switcher};
  });
  action.onclick=glass.onclick=()=>{changed=!changed;preview()};
  choose(0);
+})();
+
+;(()=>{
+ const root=document.getElementById('wallpapers');
+ if(!root)return;
+ const $=s=>root.querySelector(s), art=$('#land-art'),clock=$('#land-time');
+ const skies={
+  night:['#080f26','#263e87','#aaaffb','#ebeafa','#8598eb','#445ec0','#293679','#192451','#080f27','#a4ccff'],
+  lake:['#454568','#df8580','#ffd1a0','#fff7cc','#cc8d88','#9c6776','#625578','#3e3b60','#211f38','#ffd899'],
+  ink:['#cdd1cf','#eef0ea','#fffdf5','#c6412e','#c6ccca','#a6afaf','#728083','#425055','#20292a','#f5f5e9']
+ };
+ function draw(theme){
+  const c=skies[theme],night=theme==='night',ink=theme==='ink';
+  let seed=93;
+  const r=()=> (seed=seed*16807%2147483647)/2147483647;
+  const f=n=>n.toFixed(1);
+  const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+  const grad=(id,a,b,d)=>'<linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset=".72" stop-color="'+b+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';
+  const peaks=ink?[270,360,495,575,710,810,960,1030,1100]:[350,460,530,740,880,1020,1130];
+  const ridge=i=>{
+   let path='M0 390',y=0,trees='';
+   for(let x=0;x<=1200;x+=3){
+    const t=x/1200;
+    y=372-28*Math.sin(x*.011+i*3)-11*Math.cos(x*.027+i*13)-5*Math.sin(x*.086)-r()*4;
+    if(i<3) y-=Math.max(...peaks.map((v,k)=>Math.max(0,(.45+((k*3+i*5)%8)/12)*(200-i*49)-Math.abs(x-v+i*54)*(ink?1.67:.82))))*(.25+t);
+    else y=363-(i===3?95:69)*Math.pow(Math.abs(t-.65)*1.65,1.6)-13*Math.cos(x*.017+i*8)-r()*3-((x>940)?(x-940)*.26:0)+i*4;
+    path+='L'+x+' '+f(y);
+    if(i>=3&&y<351&&r()>.18)trees+='<use href="#land-pine" transform="translate('+x+' '+f(y+3)+') scale('+f(.12+r()*.52)+')"/>';
+   }
+   return '<g fill="'+c[4+i]+'"><path d="'+path+'V392H0Z"/>'+trees+'</g>';
+  };
+  const sky=night?many(155,()=>'<circle cx="'+f(r()*1200)+'" cy="'+f(r()*267)+'" r="'+f(.25+r()*1.12)+'" opacity="'+f(.2+r()*.75)+'"/>'):'';
+  const moonX=ink?918:861,moonY=ink?102:136;
+  const shine=many(210,()=>{const y=r()*162;return '<path d="M'+f(moonX+(r()-.5)*(65+y*1.4))+' '+f(391+y)+'h'+f(3+r()*29)+'" opacity="'+f(r()*.53)+'"/>';});
+  const birds=many(7,i=>'<path transform="translate('+(ink?620:975)+ ' '+(ink?110:97)+') translate('+i*24+' '+f(Math.sin(i*.72)*18+r()*14)+') scale('+f(.36+r()*.55)+')" d="M-15 -5Q-5 -5 0 3Q4 -6 18 -9Q4 -4 0 8Q-6 0 -15 -5"/>');
+  const petals=night?many(17,()=>'<path transform="translate('+f(425+r()*770)+' '+f(28+r()*340)+') rotate('+f(r()*170)+') scale('+f(.3+.62*r())+')" d="M0 9Q-5 -1 2 -6L4 -4L6 -5Q10 2 0 9Z" fill="#ffdcf6" opacity="'+f(.4+r()*.4)+'"/>'):'';
+  const swallow=ink?'<path fill="#222a2b" d="M779 182Q755 151 699 146Q749 171 764 194L735 223L775 201L790 230L785 196Q804 164 869 146Q821 142 779 182Z"/>':'';
+  art.innerHTML='<defs>'+grad('landSky',c[0],c[1],c[2])+grad('landWater',c[2],c[1],c[0])+
+   '<radialGradient id="landHalo"><stop stop-color="'+c[3]+'" stop-opacity=".6"/><stop offset="1" stop-color="'+c[3]+'" stop-opacity="0"/></radialGradient>'+
+   '<path id="land-pine" d="M0 -56L-6 -34L-3 -35L-10 -22L-6 -24L-14 -10L-8 -13L-16 -3L-2 -6V0H2V-6L14 -3L8 -15L12 -12L5 -26L8 -24L3 -36L5 -34Z"/>'+
+   '<g id="landRidges">'+many(5,ridge)+'</g></defs>'+
+   '<path fill="url(#landSky)" d="M0 0H1200V390H0Z"/><g fill="#fff">'+sky+'</g>'+
+   '<circle cx="'+moonX+'" cy="'+moonY+'" r="'+(ink?0:162)+'" fill="url(#landHalo)"/><circle cx="'+moonX+'" cy="'+moonY+'" r="'+(ink?31:56)+'" fill="'+c[3]+'"/>'+
+   '<g fill="'+(night?c[9]:c[8])+'">'+birds+'</g>'+swallow+'<use href="#landRidges"/>'+
+   '<path fill="url(#landWater)" d="M0 390H1200V550H0Z"/><use href="#landRidges" transform="translate(0 657) scale(1 -.68)" opacity=".54"/>'+
+   '<g stroke="'+c[3]+'">'+shine+'</g><g stroke="'+c[9]+'" opacity=".32">'+many(120,()=>'<path d="M'+f(r()*1200)+' '+f(390+r()*160)+'h'+f(8+r()*68)+'"/>')+'</g>'+
+   '<g fill="'+c[8]+'"><path d="M629 439Q669 443 710 437L695 446H645Z M674 436V383L702 433Z M671 436V398L647 435Z"/><path opacity=".45" d="M649 450L695 450L675 457V487L665 458Z"/>'+
+   '<path d="M900 550Q1005 532 1070 493L1200 439V550Z"/>'+many(44,i=>'<use href="#land-pine" transform="translate('+(1000+i*5)+' '+(544-i*2.2)+') scale('+f(.4+r()*(.55+i/24))+')"/>')+'</g>'+petals;
+  $('.land-canvas').dataset.light=theme;
+ }
+ root.querySelectorAll('[data-sky]').forEach(btn=>btn.onclick=()=>{
+  root.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  draw(btn.dataset.sky);
+ });
+ const steps=[['Codex · 正在工作','登录测试 · 3 / 4','点一下任务，看看哪一步需要你确认。'],['等你确认','继续测试手机登录？','点击确认，继续最后一项测试。'],['测试通过','4 / 4 · 查看结果','点击查看 Claude 的检查结果。'],['Claude · 检查完成','没有发现新问题','点击重新体验。']];
+ let step=0;
+ $('#land-job').onclick=()=>{
+  step=(step+1)%steps.length;
+  const [title,detail,hint]=steps[step];
+  $('#land-job b').textContent=title;$('#land-job small').textContent=detail;$('#land-hint').textContent=hint;
+  $('#land-job').dataset.step=step;
+ };
+ function tick(){
+  const d=new Date();
+  clock.textContent=[d.getHours(),d.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':');
+  $('#land-day').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+'日一二三四五六'[d.getDay()];
+  setTimeout(tick,60020-Date.now()%60000);
+ }
+ draw('night');tick();
+})();
+;(()=>{
+ const phone=document.querySelector('.phone-preview');
+ if(!phone)return;
+ const swap=phone.querySelector('#phone-swap'),go=phone.querySelector('#team-advance');
+ const rows=phone.querySelectorAll('.peer-row p'),note=phone.querySelector('#team-note');
+ const steps=[
+  [rows[0].textContent,rows[1].textContent,note.textContent,go.textContent],
+  ['已完成 3 项，还差验证码过期测试','已找到一条不清楚的提示','Codex 还在测试，Claude 已回复。','查看汇总'],
+  ['4 项测试全部通过','建议把「无效」改成「验证码已过期」','登录功能正常。上线前，记得改一处提示语。','再试一次']
+ ];
+ let n=0;
+ go.onclick=()=>{
+  n=(n+1)%steps.length;
+  [rows[0].textContent,rows[1].textContent,note.textContent,go.textContent]=steps[n];
+ };
+ swap.onclick=()=>{
+  const detail=phone.classList.toggle('show-photo');
+  swap.setAttribute('aria-pressed',String(detail));
+  swap.textContent=detail?'回到派任务':'看侧键细节';
+ };
 })();
