@@ -1282,3 +1282,21 @@ global.AgentHubDeck={mount,example,switcher};
   swap.textContent=detail?'回到派任务':'看侧键细节';
  };
 })();
+
+;(()=>{
+ const d=document.querySelector('#docks');
+ if(!d)return;
+ const tabs=d.querySelectorAll('[data-dock]'),panes=d.querySelectorAll('[data-place]');
+ tabs.forEach(t=>t.onclick=()=>{
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(t===b)));
+  panes.forEach(p=>p.hidden=p.dataset.place!==t.dataset.dock);
+ });
+ const release=d.querySelector('#dock-release'),images=d.querySelectorAll('[data-place=home] img');
+ release.onclick=()=>{
+  const lifted=images[1].hidden;
+  images[0].hidden=lifted;
+  images[1].hidden=!lifted;
+  release.setAttribute('aria-pressed',String(lifted));
+  release.querySelector('span').textContent=lifted?'装回屏幕':'取下屏幕';
+ };
+})();

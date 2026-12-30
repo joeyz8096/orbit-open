@@ -2,9 +2,13 @@
 
 [**试试横屏桌宠 →**](https://joeyz8096.github.io/orbit-open/)　[五种模式](https://joeyz8096.github.io/orbit-open/#gallery)　[创作工作台](https://joeyz8096.github.io/orbit-open/#studio)　[背屏规格](https://joeyz8096.github.io/orbit-open/#design)　[开发者](https://joeyz8096.github.io/orbit-open/#dev)
 
-[![Agent Hub 桌宠和任务进度](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
+[![Agent Hub 家庭底座概念设计](assets/cover.jpg)](https://joeyz8096.github.io/orbit-open/)
 
-让 Codex 跑测试，让 Claude 看代码。点一下桌宠看进度，按顶部橙键切换视图。
+一块屏，三种用法。桌上看 Codex 和 Claude 的任务，出门当手机背屏，回家放到 HomePod mini 上方。
+
+[**看看三种形态 →**](https://joeyz8096.github.io/orbit-open/#docks)　切换家里、桌边和出门三种场景。点「取下屏幕」，看看独立支架怎么托住屏幕。
+
+[**磁吸与充电 →**](https://joeyz8096.github.io/orbit-open/#charging)　小米 6 原型使用 USB-C。家庭底座是独立概念设计，无需改造音箱。MagSafe 和 Qi2 兼容性尚未验证。
 
 [**换一幅风景 →**](https://joeyz8096.github.io/orbit-open/#wallpapers)　在蓝夜、湖畔和墨燕之间切换，点击时钟下的任务，体验从测试到确认的过程。
 
